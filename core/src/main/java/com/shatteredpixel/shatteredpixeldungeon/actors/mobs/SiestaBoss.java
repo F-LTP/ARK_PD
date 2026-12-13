@@ -3,6 +3,7 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.journal.Bestiary;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -12,7 +13,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AllyBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Drowsy;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LockedFloor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicalSleep;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Silence;
@@ -23,7 +23,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.MirrorImage;
 import com.shatteredpixel.shatteredpixeldungeon.items.Amulet;
 import com.shatteredpixel.shatteredpixeldungeon.items.NewGameItem.Certificate;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TalismanOfForesight;
-import com.shatteredpixel.shatteredpixeldungeon.journal.Bestiary;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.SurfaceScene;
@@ -63,9 +62,9 @@ public class SiestaBoss extends Mob {
     private SiestaBoss.BossAgent Agent2;
     private Schwarz mySchwarz;
 
-    private int Agent1Id;
-    private int Agent2Id;
-    private int SchwarzId;
+    private int Agent1Id = -1;
+    private int Agent2Id = -1;
+    private int SchwarzId = -1;
 
     @Override
     protected Char chooseEnemy() {
@@ -87,35 +86,42 @@ public class SiestaBoss extends Mob {
             if (Dungeon.hero.viewDistance >= Dungeon.level.distance(pos, Dungeon.hero.pos)) {
                 Dungeon.observe();
             }
-            if (Dungeon.level.heroFOV[pos]) {
-                Agent1Id = -1;
-                Agent2Id = -1;
-                SchwarzId = -1;
-                notice();
-            }
-        }
-
-        if (phase == 0){
-            mySchwarz = new Schwarz();
-            SchwarzId = mySchwarz.id();
-            GameScene.add( mySchwarz );
 
             damage(1,this);
             spend(TICK);
-            phase++;
-            return true;}
+            return true;
+        }
 
         return super.act();
     }
 
+    // baseSpeed 0 makes Mob.act spend 1/speed() = Infinity, which breaks saving
     @Override
-    public void move(int step,boolean travelling) {
+    protected void spend(float time) {
+        super.spend(Float.isFinite(time) ? time : TICK);
+    }
+
+    // runs on the first act, or earlier if the hero damages the boss before it acts
+    private void startFight() {
+        mySchwarz = new Schwarz();
+        SchwarzId = mySchwarz.id();
+        GameScene.add( mySchwarz );
+        phase = 1;
+    }
+
+    @Override
+    public void move(int step, boolean travelling) {
         return;
     }
 
     @Override
     public void damage(int dmg, Object src) {
         int hpBracket = 200;
+
+        if (phase == 0) {
+            notice();
+            startFight();
+        }
 
         int beforeHitHP = HP;
         super.damage(dmg, src);
@@ -137,8 +143,6 @@ public class SiestaBoss extends Mob {
                 Life--;
             }
         }
-        LockedFloor lock = Dungeon.hero.buff(LockedFloor.class);//change from budding
-        if (lock != null) lock.addTime(dmg*0.3f);
     }
 
     @Override
@@ -239,18 +243,18 @@ public class SiestaBoss extends Mob {
         // 텔레포트 발동
         if (Agent1 == null) {
             if (Agent1Id != -1) {
-            Actor ch = Actor.findById(Agent1Id);
-            if (ch instanceof BossAgent) Agent1 = (BossAgent) ch;
+                Actor ch = Actor.findById(Agent1Id);
+                if (ch instanceof BossAgent) Agent1 = (BossAgent) ch;
 
-            if (ch != null) {
-                Agent1.pos = A1pos;
-                Agent1.sprite.move(pos,A1pos);}
-            else {
-                Agent1 = new SiestaBoss.BossAgent();
-                Agent1.pos = A1pos;
-                Agent1Id = Agent1.id();
-                GameScene.add(Agent1);
-            }}
+                if (ch != null) {
+                    Agent1.pos = A1pos;
+                    Agent1.sprite.move(pos,A1pos);}
+                else {
+                    Agent1 = new SiestaBoss.BossAgent();
+                    Agent1.pos = A1pos;
+                    Agent1Id = Agent1.id();
+                    GameScene.add(Agent1);
+                }}
             else {
                 Agent1 = new SiestaBoss.BossAgent();
                 Agent1.pos = A1pos;
@@ -294,8 +298,10 @@ public class SiestaBoss extends Mob {
         if (Sch instanceof Schwarz){
             mySchwarz = (Schwarz) Sch;}
 
+        if (mySchwarz != null && mySchwarz.isAlive()) {
             mySchwarz.pos = SwPos;
             mySchwarz.sprite.move(pos,SwPos);
+        }
 
 
 
@@ -350,13 +356,13 @@ public class SiestaBoss extends Mob {
         bundle.put( LIFE, Life );
         bundle.put( TTYPE, TelType );
 
-            if (Agent1Id != -1)  bundle.put( AGENT1, Agent1Id );
-            else bundle.put( AGENT1, -1);
+        if (Agent1Id != -1)  bundle.put( AGENT1, Agent1Id );
+        else bundle.put( AGENT1, -1);
 
-            if (Agent2Id != -1) bundle.put( AGENT2, Agent2Id );
-            else bundle.put( AGENT2, -1);
+        if (Agent2Id != -1) bundle.put( AGENT2, Agent2Id );
+        else bundle.put( AGENT2, -1);
 
-            bundle.put( SCHWARZ, SchwarzId );
+        bundle.put( SCHWARZ, SchwarzId );
     }
 
     @Override
