@@ -543,6 +543,10 @@ public class DriedRose extends Artifact {
 		}
 		
 		private DriedRose rose = null;
+
+		public Armor armor(){
+			return rose != null ? rose.armor : null;
+		}
 		
 		public GhostHero(){
 			super();
@@ -674,7 +678,7 @@ public class DriedRose extends Artifact {
 			//TODO improve this when I have proper damage source logic
 			if (rose != null && rose.armor != null && rose.armor.hasGlyph(AntiMagic.class, this)
 					&& AntiMagic.RESISTS.contains(src.getClass())){
-				dmg -= AntiMagic.drRoll(rose.armor.level());
+				dmg -= AntiMagic.drRoll(rose.armor.buffedLvl());
 			}
 			
 			super.damage( dmg, src );
