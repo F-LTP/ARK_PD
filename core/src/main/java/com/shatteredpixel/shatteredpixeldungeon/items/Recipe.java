@@ -75,6 +75,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.spells.Recycle;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.SaltBlast;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.WeaponTransform;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.WildEnergy;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.KollamSword;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.NormalMagazine;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.UpMagazine;
@@ -276,7 +277,13 @@ public abstract class Recipe {
 
     public static boolean usableInRecipe(Item item) {
         if ((item instanceof  NormalMagazine)) return true;
-        return !item.isEquipped(Dungeon.hero);
+        if (item.isEquipped(Dungeon.hero)) return false;
+        //equipment and wands must be known uncursed, other items just uncursed (upstream rule)
+        if (item instanceof EquipableItem || item instanceof Wand) {
+            return item.cursedKnown && !item.cursed;
+        } else {
+            return !item.cursed;
+        }
     }
 }
 

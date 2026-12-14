@@ -397,7 +397,7 @@ public enum Catalog {
         MISC_EQUIPMENT.addItems(BrokenSeal.class, SpiritBow.class, VelvetPouch.class,
                 PotionBandolier.class, ScrollHolder.class, MagicalHolster.class,
                 FoodBag.class, Amulet.class,
-                ArmorKit.class, ArmorUpKit.class, StaffKit.class);
+                ArmorUpKit.class, StaffKit.class);
 
         SKILLBOOK.addItems(Generator.Category.SKL_T1.classes);
         SKILLBOOK.addItems(Generator.Category.SKL_T2.classes);
