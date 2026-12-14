@@ -24,6 +24,15 @@ import java.util.ArrayList;
 import java.util.HashSet;
 
 public class Fate extends Skill {
+    @Override
+    public boolean canUse() {
+        if (Potion.getUnknown().isEmpty() && Ring.getUnknown().isEmpty()) {
+            GLog.n(Messages.get(ScrollOfDivination.class, "nothing_left"));
+            return false;
+        }
+        return true;
+    }
+
     public void doSkill() {
 
         Sample.INSTANCE.play(Assets.Sounds.SKILL_BASIC);
@@ -32,11 +41,6 @@ public class Fate extends Skill {
         HashSet<Class<? extends Ring>> rings = Ring.getUnknown();
 
         int total = potions.size() + rings.size();
-
-        if (total == 0) {
-            GLog.n(Messages.get(ScrollOfDivination.class, "nothing_left"));
-            return;
-        }
 
         ArrayList<Item> IDed = new ArrayList<>();
         int left = 1;
@@ -79,6 +83,7 @@ public class Fate extends Skill {
         GameScene.show(new Fate.WndDivination(IDed));
 
         identify();
+        curUser.spendAndNext(1f);
     }
 
     private class WndDivination extends Window {

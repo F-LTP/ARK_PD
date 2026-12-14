@@ -30,6 +30,10 @@ import com.watabou.utils.Callback;
 import com.watabou.utils.Random;
 
 public class Thoughts extends Skill {
+    @Override
+    public boolean targeted() {
+        return true;
+    }
 
     @Override
     public void doSkill() {
@@ -40,7 +44,7 @@ public class Thoughts extends Skill {
         public void onSelect( Integer target ) {
             if (target != null && target != curUser.pos) {
                 int targetCell = target;
-
+                activated();
                 final int finalTargetCell = targetCell;
 
                 image = ItemSpriteSheet.SPIRIT_ARROW;

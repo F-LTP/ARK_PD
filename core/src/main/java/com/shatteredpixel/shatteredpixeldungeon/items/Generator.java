@@ -790,7 +790,7 @@ public class Generator {
                     BookReflow.class,
                     BookWolfPack.class
             };
-            SKL_T2.probs = new float[]{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0};
+            SKL_T2.probs = new float[]{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0};
 
             SKL_T3.classes = new Class<?>[]{
                     BookTrueSilverSlash.class,

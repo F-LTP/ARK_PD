@@ -33,11 +33,18 @@ import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Random;
 
 public class AncientKin extends Skill {
+    @Override
+    public boolean targeted() {
+        return true;
+    }
+
     public void doSkill() { GameScene.selectCell(Kin); }
 
     protected CellSelector.Listener Kin = new CellSelector.Listener() {
         public void onSelect(Integer target) {
-            if (target != null) { Char mob = Actor.findChar(target);
+            if (target != null) {
+                activated();
+                Char mob = Actor.findChar(target);
 
                 if (mob instanceof Mob) {
                     if (mob.alignment != Char.Alignment.ALLY) {
@@ -64,13 +71,14 @@ public class AncientKin extends Skill {
                         } else Buff.affect(mob, Paralysis.class, 5f);
                     }
                 } else GLog.n(Messages.get(AncientKin.class, "fail"));
-            }
 
             for (Mob Mob : Dungeon.level.mobs.toArray( new Mob[0] )) {
                 if (Mob.alignment != Char.Alignment.ALLY && Dungeon.level.heroFOV[Mob.pos]) {
                     Terror t = Buff.affect(Mob, Terror.class, Terror.DURATION);
                     if (t != null) t.object = curUser.id();
+                    }
                 }
+                curUser.spendAndNext(1f);
             }
         }
 
