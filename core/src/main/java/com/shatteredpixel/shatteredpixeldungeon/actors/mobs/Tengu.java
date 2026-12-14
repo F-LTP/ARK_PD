@@ -33,16 +33,11 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionEnemy;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Doom;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LockedFloor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Ooze;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper;
@@ -50,10 +45,8 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.BlobEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Lightning;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BlastParticle;
-import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ElmoParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SmokeParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
@@ -61,27 +54,20 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.NewGameItem.Certificate;
 import com.shatteredpixel.shatteredpixeldungeon.items.Pombbay;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.Jackinthebox;
 import com.shatteredpixel.shatteredpixeldungeon.items.TomeOfMastery;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.LloydsBeacon;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb;
-import com.shatteredpixel.shatteredpixeldungeon.items.quest.Gamza;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.Nullshield;
-import com.shatteredpixel.shatteredpixeldungeon.items.quest.Token1;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.Token2;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.NewPrisonBossLevel;
-import com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.Bug_ASprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.HandclapSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.MissileSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.ShieldedSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.WSprite;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BossHealthBar;
@@ -98,7 +84,7 @@ import com.watabou.utils.Random;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-public class NewTengu extends Mob {
+public class Tengu extends Mob {
 
     {
         spriteClass = WSprite.class;
@@ -560,26 +546,26 @@ public class NewTengu extends Mob {
                 switch (abilityToUse) {
                     case BOMB_ABILITY:
                     default:
-                        abilityUsed = throwBomb(NewTengu.this, enemy);
+                        abilityUsed = throwBomb(Tengu.this, enemy);
                         //if Tengu cannot use his bomb ability first, use fire instead.
                         if (abilitiesUsed == 0 && !abilityUsed) {
                             abilityToUse = FIRE_ABILITY;
-                            abilityUsed = throwFire(NewTengu.this, enemy);
+                            abilityUsed = throwFire(Tengu.this, enemy);
                         }
                         break;
                     case FIRE_ABILITY:
-                        abilityUsed = throwFire(NewTengu.this, enemy);
+                        abilityUsed = throwFire(Tengu.this, enemy);
                         break;
                     case SHOCKER_ABILITY:
-                        abilityUsed = throwShocker(NewTengu.this, enemy);
+                        abilityUsed = throwShocker(Tengu.this, enemy);
                         //if Tengu cannot use his shocker ability second, use fire instead.
                         if (abilitiesUsed == 1 && !abilityUsed) {
                             abilityToUse = FIRE_ABILITY;
-                            abilityUsed = throwFire(NewTengu.this, enemy);
+                            abilityUsed = throwFire(Tengu.this, enemy);
                         }
                         break;
                     case MINE_ABILTY:
-                        abilityUsed = throwMine (NewTengu.this,enemy);
+                        abilityUsed = throwMine (Tengu.this,enemy);
                         MineThrow = -1;
                         break;
                 }
@@ -668,7 +654,7 @@ public class NewTengu extends Mob {
 
                     if (PathFinder.distance[cell] < Integer.MAX_VALUE) {
                         Char ch = Actor.findChar(cell);
-                        if (ch != null && !(ch instanceof NewTengu)) {
+                        if (ch != null && !(ch instanceof Tengu)) {
                             int dmg = Random.NormalIntRange(5 + Dungeon.depth, 10 + Dungeon.depth * 2);
                             dmg -= ch.drRoll();
 
@@ -677,7 +663,7 @@ public class NewTengu extends Mob {
                             }
 
                             if (ch == Dungeon.hero && !ch.isAlive()) {
-                                Dungeon.fail(NewTengu.class);
+                                Dungeon.fail(Tengu.class);
                             }
                         }
 
@@ -785,7 +771,7 @@ public class NewTengu extends Mob {
         for (int i = 0; i < PathFinder.CIRCLE8.length; i++) {
             if (aim.sourcePos + PathFinder.CIRCLE8[i] == aim.path.get(1)) {
                 thrower.sprite.zap(target.pos);
-                Buff.append(thrower, NewTengu.FireAbility.class).direction = i;
+                Buff.append(thrower, Tengu.FireAbility.class).direction = i;
 
                 thrower.sprite.emitter().start(Speck.factory(Speck.STEAM), .03f, 10);
                 return true;
@@ -901,7 +887,7 @@ public class NewTengu extends Mob {
                         if (cur[cell] > 0 && off[cell] == 0) {
 
                             Char ch = Actor.findChar(cell);
-                            if (ch != null && !ch.isImmune(Fire.class) && !(ch instanceof NewTengu)) {
+                            if (ch != null && !ch.isImmune(Fire.class) && !(ch instanceof Tengu)) {
                                 Buff.affect(ch, Burning.class).reignite(ch);
                             }
 
@@ -1083,11 +1069,11 @@ public class NewTengu extends Mob {
                             shocked = true;
 
                             Char ch = Actor.findChar(cell);
-                            if (ch != null && !(ch instanceof NewTengu)) {
+                            if (ch != null && !(ch instanceof Tengu)) {
                                 ch.damage(2 + Dungeon.depth, new Electricity());
 
                                 if (ch == Dungeon.hero && !ch.isAlive()) {
-                                    Dungeon.fail(NewTengu.class);
+                                    Dungeon.fail(Tengu.class);
                                     GLog.n(Messages.get(Electricity.class, "ondeath"));
                                 }
                             }
@@ -1212,7 +1198,7 @@ public class NewTengu extends Mob {
 
                     if (PathFinder.distance[cell] < Integer.MAX_VALUE) {
                         Char ch = Actor.findChar(cell);
-                        if (ch != null && !(ch instanceof NewTengu)) {
+                        if (ch != null && !(ch instanceof Tengu)) {
                             FloatingText.show(p.x, p.y, bombPos, "发现敌人...", CharSprite.NEGATIVE);
                             timer--; }}}
             } else {
@@ -1221,7 +1207,7 @@ public class NewTengu extends Mob {
 
                     if (PathFinder.distance[cell] < Integer.MAX_VALUE) {
                         Char ch = Actor.findChar(cell);
-                        if (ch != null && !(ch instanceof NewTengu) && !(ch instanceof Shopkeeper)) {
+                        if (ch != null && !(ch instanceof Tengu) && !(ch instanceof Shopkeeper)) {
                             int dmg = Random.NormalIntRange(3, 9);
                             if (Dungeon.isChallenged(Challenges.SPECIAL_BOSS) && Dungeon.mboss9 == 1) { dmg = Random.NormalIntRange(18, 24);}
                             dmg -= ch.drRoll();
@@ -1232,7 +1218,7 @@ public class NewTengu extends Mob {
                             }
 
                             if (ch == Dungeon.hero && !ch.isAlive()) {
-                                Dungeon.fail(NewTengu.class);
+                                Dungeon.fail(Tengu.class);
                             }
                         }
 

@@ -29,10 +29,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ToxicGas;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ActiveOriginium;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Charm;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Chill;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
@@ -48,28 +46,18 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Splash;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.EarthParticle;
-import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
-import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.NewGameItem.Certificate;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookExecutionMode;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookFate;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookPowerfulStrike;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookTacticalChanting;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookDawn;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookEmergencyDefibrillator;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookJackinthebox;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookMentalBurst;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookNervous;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookReflow;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookRockfailHammer;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookWolfPack;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.LloydsBeacon;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.MetalShard;
-import com.shatteredpixel.shatteredpixeldungeon.items.quest.Token1;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.Token3;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
@@ -96,7 +84,7 @@ import com.watabou.utils.Rect;
 import java.util.ArrayList;
 import java.util.List;
 
-public class NewDM300 extends Mob {
+public class DM300 extends Mob {
 
     {
         spriteClass = MudrockSprite.class;
@@ -112,7 +100,7 @@ public class NewDM300 extends Mob {
         properties.add(Property.SARKAZ);
     }
 
-    public NewDM300()
+    public DM300()
     {
         super();
 
@@ -358,7 +346,7 @@ public class NewDM300 extends Mob {
     public int attackProc(Char enemy, int damage) {
         if (Finalcharged) DamageUP += 7;
         DamageUP += 4;
-        sprite.showStatus(CharSprite.NEUTRAL, Messages.get(NewDM300.class, "damageup"));
+        sprite.showStatus(CharSprite.NEUTRAL, Messages.get(DM300.class, "damageup"));
         return super.attackProc(enemy, damage);
     }
 
@@ -562,7 +550,7 @@ public class NewDM300 extends Mob {
 
     public void lastcharge()
     {
-        sprite.showStatus(CharSprite.POSITIVE, Messages.get(NewDM300.class, "final"));
+        sprite.showStatus(CharSprite.POSITIVE, Messages.get(DM300.class, "final"));
         ((MudrockSprite) sprite).updateChargeState(false, false, true);
         chargedSkill = false;
         Finalcharged = true;
@@ -761,7 +749,7 @@ public class NewDM300 extends Mob {
                 }
 
                 Char ch = Actor.findChar(i);
-                if (ch != null && !(ch instanceof NewDM300)) {
+                if (ch != null && !(ch instanceof DM300)) {
                     Buff.prolong(ch, Paralysis.class, 3);
                 }
             }
