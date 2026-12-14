@@ -468,6 +468,10 @@ public class IsharmlaSeabornHead extends Mob {
                                 Buff.prolong(ch, Blindness.class, 3f);
                                 Buff.affect(ch, NervousImpairment.class).sum(40);
                                 ch.damage(Random.Int(25, 55), this);
+                                if (ch == Dungeon.hero && !ch.isAlive()) {
+                                    Dungeon.fail(IsharmlaSeabornHead.class);
+                                    GLog.n(Messages.capitalize(Messages.get(Char.class, "kill", Messages.get(IsharmlaSeabornHead.class, "name"))));
+                                }
                             }
 
                             burned = true;

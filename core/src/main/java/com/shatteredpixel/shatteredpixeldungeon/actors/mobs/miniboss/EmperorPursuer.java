@@ -200,6 +200,10 @@ public class EmperorPursuer extends Mob {
                         Char ch = Actor.findChar(cell);
                         if (ch != null&& !(ch instanceof EmperorPursuer)) {
                             ch.damage(Random.NormalIntRange(45, 70), this);
+                            if (ch == Dungeon.hero && !ch.isAlive()) {
+                                Dungeon.fail(getClass());
+                                GLog.n(Messages.capitalize(Messages.get(Char.class, "kill", name())));
+                            }
                         }
 					}
 				}
