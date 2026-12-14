@@ -42,7 +42,7 @@ public class TomorrowRogueNight extends Game {
     public static final int v0_5_2a = 677;
     public static final int v0_5_3 = 713;
 	public static final int v0_5_4 = 742;
-	public static final int v0_5_5 = 751;
+	public static final int v0_5_5 = 752;
 	
 	public TomorrowRogueNight(PlatformSupport platform ) {
 		super( sceneClass == null ? WelcomeScene.class : sceneClass, platform );
@@ -60,7 +60,7 @@ public class TomorrowRogueNight extends Game {
 		com.watabou.utils.Bundle.addAlias(
 				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental.NewbornFireElemental.class,
 				"com.shatteredpixel.shatteredpixeldungeon.actors.mobs.NewbornElemental");
-		
+
 		//v0.5.5: old Yog removed; its stored Bestiary entries resolve to Mob (not listed) and are skipped
 		com.watabou.utils.Bundle.addAlias(
 				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob.class,

@@ -38,9 +38,11 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ScoutSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.BombtailSprite;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
@@ -152,7 +154,7 @@ public class Necromancer extends Mob {
 			bundle.put( MY_SKELETON, mySkeleton.id() );
 		} else if (storedSkeletonID != -1){
 			bundle.put( MY_SKELETON, storedSkeletonID );
-		}//change from budding,shattered
+		}
 	}
 	
 	@Override
@@ -221,16 +223,25 @@ public class Necromancer extends Mob {
 					//push enemy, or wait a turn if there is no valid pushing position
 					if (pushPos != pos) {
 						Char ch = Actor.findChar(summoningPos);
-						Actor.addDelayed( new Pushing( ch, ch.pos, pushPos ), -1 );
-						
-						ch.pos = pushPos;
-						Dungeon.level.occupyCell(ch );
+						//no push if char is immovable, move our skeleton instead
+						if (Char.hasProp(ch, Property.IMMOVABLE)){
+							summoningPos = pushPos;
+						} else {
+							Actor.addDelayed( new Pushing( ch, ch.pos, pushPos ), -1 );
+
+							ch.pos = pushPos;
+							Dungeon.level.occupyCell(ch );
+						}
 						
 					} else {
 
 						Char blocker = Actor.findChar(summoningPos);
 						if (blocker.alignment != alignment){
 							blocker.damage( Random.NormalIntRange(2, 10), this );
+							if (blocker == Dungeon.hero && !blocker.isAlive()){
+								Dungeon.fail(getClass());
+								GLog.n( Messages.capitalize(Messages.get(Char.class, "kill", name())) );
+							}
 						}
 
 						spend(TICK);
