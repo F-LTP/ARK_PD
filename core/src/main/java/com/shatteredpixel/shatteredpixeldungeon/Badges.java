@@ -397,20 +397,6 @@ public class Badges {
         global.remove(null);//临时解决方案
     }
 
-    public static void DestroyGlobal() {
-        if (!global.contains(Badge.BUG)) {
-            global.add(Badge.BUG);
-            saveNeeded = true;
-        }
-
-        if (global.contains(Badge.HAPPY_END)) {
-            global.remove(Badge.HAPPY_END);
-        }
-
-        local.clear();
-        loadGlobal();
-    }
-
     public static void saveGlobal() {
         saveGlobal(false);
     }

@@ -23,7 +23,6 @@ package com.shatteredpixel.shatteredpixeldungeon.windows;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
-import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.QuickSlot;
 import com.shatteredpixel.shatteredpixeldungeon.Rankings;
@@ -34,8 +33,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 import com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
-import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.IsekaiItem;
-import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -43,8 +40,6 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BadgesGrid;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BadgesList;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ChallengesList;
-import com.shatteredpixel.shatteredpixeldungeon.ui.CheckBox;
-import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ItemSlot;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
@@ -70,12 +65,12 @@ public class WndRanking extends WndTabbed {
 	private static final int HEIGHT			= 210;
 
 
-	public static int BugItemLevel = 30;
-
 	private static WndRanking INSTANCE;
 
 	private String gameID;
 	private Rankings.Record record;
+
+
 	public WndRanking( final Rankings.Record rec ) {
 
 		super();
@@ -163,8 +158,7 @@ public class WndRanking extends WndTabbed {
 
         public StatsTab() {
             super();
-
-            String heroClass = "";
+			String heroClass = record.heroClass.title();
             if (Dungeon.hero != null) {
                 heroClass = Dungeon.hero.className();
             }
@@ -206,16 +200,6 @@ public class WndRanking extends WndTabbed {
                 add(errorText);
 
             } else {
-                if (Dungeon.hero.belongings.misc != null) {
-                    if (Dungeon.challenges > 5) {
-                        Rankings.destroyedCheck(Dungeon.challenges,Dungeon.hero.belongings.misc.level(), 0);
-                    }
-                }
-                if (Dungeon.hero.belongings.ring != null) {
-                    if (Dungeon.challenges > 5) {
-                        Rankings.destroyedCheck(Dungeon.challenges, 0, Dungeon.hero.belongings.ring.level());
-                    }
-                }
             int strBonus = Dungeon.hero.STR() - Dungeon.hero.STR;
             if (strBonus > 0)
                 pos = statSlot(this, Messages.get(this, "str"), Dungeon.hero.STR + " + " + strBonus, pos);
@@ -352,15 +336,9 @@ public class WndRanking extends WndTabbed {
 				addItem( stuff.artifact );
 			}
 			if (stuff.misc != null) {
-				if (Dungeon.challenges > 5) {
-					Rankings.destroyedCheck(Dungeon.challenges,Dungeon.hero.belongings.misc.level(), 0);
-				}
 				addItem(stuff.misc);
 				}
 			if (stuff.ring != null) {
-				if (Dungeon.challenges > 5) {
-					Rankings.destroyedCheck(Dungeon.challenges,0, Dungeon.hero.belongings.ring.level());
-				}
 				addItem( stuff.ring );
 			}
 
@@ -407,18 +385,6 @@ public class WndRanking extends WndTabbed {
 		public BadgesTab() {
 			super();
 
-            if (Dungeon.hero!=null && Dungeon.hero.belongings!=null) {
-                if (Dungeon.hero.belongings.misc != null) {
-                    if (Dungeon.challenges > 5) {
-                        Rankings.destroyedCheck(Dungeon.challenges, Dungeon.hero.belongings.misc.level(), 0);
-                    }
-                }
-                if (Dungeon.hero.belongings.ring != null) {
-                    if (Dungeon.challenges > 5) {
-                        Rankings.destroyedCheck(Dungeon.challenges, 0, Dungeon.hero.belongings.ring.level());
-                    }
-                }
-            }
 			camera = WndRanking.this.camera;
 
 			Component badges;
@@ -502,19 +468,8 @@ public class WndRanking extends WndTabbed {
 
 			name.maxWidth((int)(width - slot.width() - 2));
 
-			boolean Destroyd = false;
-			if (Dungeon.hero.belongings.misc != null) {
-					if(Dungeon.challenges > 5 && Dungeon.hero.belongings.misc.level() > BugItemLevel) {
-						Destroyd = true;}
+			name.text(Messages.titleCase(item.name()));
 
-			}
-			if (Dungeon.hero.belongings.ring != null) {
-				if(Dungeon.challenges > 5 && Dungeon.hero.belongings.ring.level() > BugItemLevel) {
-						Destroyd=true;}
-			}
-
-			if (Destroyd) name.text("??????");
-				else name.text(Messages.titleCase(item.name()));
 			name.setPos(
 					slot.right()+2,
 					y + (height - name.height()) / 2
