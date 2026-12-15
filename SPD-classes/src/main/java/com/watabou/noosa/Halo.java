@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2021 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -49,7 +49,7 @@ public class Halo extends Image {
 			for (int i = 0; i < RADIUS; i+=2) {
 				pixmap.fillCircle(RADIUS, RADIUS, (RADIUS - i));
 			}
-			//TextureCache.add( CACHE_KEY, new SmartTexture( pixmap ) );
+
 		}
 		
 		texture( CACHE_KEY );
@@ -69,8 +69,14 @@ public class Halo extends Image {
 		this.y = y - (height()/2f);
 		return this;
 	}
-	
-	public void radius( float value ) {
+
+	@Override
+	public void alpha( float value) {
+		brightness = value;
+		super.alpha(value);
+	}
+
+	public void radius(float value ) {
 		scale.set(  (this.radius = value) / RADIUS );
 	}
 }

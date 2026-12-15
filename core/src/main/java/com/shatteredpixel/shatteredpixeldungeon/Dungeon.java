@@ -36,13 +36,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.miniboss.TheEndspeak
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ceylon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Dario;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.FrostLeaf;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Imp;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Jessica;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC_Phantom;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Wandmaker;
-import com.shatteredpixel.shatteredpixeldungeon.items.Ankh;
 import com.shatteredpixel.shatteredpixeldungeon.items.DropTable;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
@@ -95,7 +91,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickSlotButton;
-import com.shatteredpixel.shatteredpixeldungeon.utils.BArray;
+import com.watabou.utils.BArray;
 import com.shatteredpixel.shatteredpixeldungeon.utils.DungeonSeed;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndResurrect;
 import com.watabou.noosa.Game;
@@ -277,6 +273,8 @@ public class Dungeon {
 
 		Actor.clear();
 		Actor.resetNextID();
+
+		Random.scrambleSeeds = true;
 
 		//offset seed slightly to avoid output patterns
 		Random.pushGenerator( seed+1 );
@@ -657,6 +655,7 @@ public class Dungeon {
     private static final String INIT_VER	= "init_ver";
 	private static final String VERSION		= "version";
 	private static final String SEED		= "seed";
+	private static final String SCRAMBLE_SEEDS = "scramble_seeds";
 	private static final String CUSTOM_SEED	= "custom_seed";
     private static final String LAST_PLAYED = "last_played";
 	private static final String DAILY	    = "daily";
@@ -705,6 +704,7 @@ public class Dungeon {
             bundle.put( INIT_VER, initialVersion );
 			bundle.put( VERSION, version );
 			bundle.put( SEED, seed );
+			bundle.put( SCRAMBLE_SEEDS, Random.scrambleSeeds );
 			bundle.put( CUSTOM_SEED, customSeedText );
             bundle.put( LAST_PLAYED, lastPlayed = Game.realTime);
 			bundle.put( DAILY, daily );
@@ -832,6 +832,8 @@ public class Dungeon {
 		version = bundle.getInt( VERSION );
 
 		seed = bundle.contains( SEED ) ? bundle.getLong( SEED ) : DungeonSeed.randomSeed();
+		//runs saved before v766 have no key and keep the unscrambled generator
+		Random.scrambleSeeds = bundle.getBoolean(SCRAMBLE_SEEDS);
 		customSeedText = bundle.getString( CUSTOM_SEED );
 		daily = bundle.getBoolean( DAILY );
 		dailyReplay = bundle.getBoolean( DAILY_REPLAY );
