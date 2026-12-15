@@ -232,7 +232,7 @@ public enum Bestiary {
                 Isharmla.class, Eunectes.class, Schwarz.class,
                 //mod miscellaneous bosses/minibosses
                 Cannot.class, DemonSpawner.class, FireCore.class,
-                ReunionDefender.class, SandPillar.class,
+                SandPillar.class,
                 Pompeii.class, TheBigUglyThing.class);
 
         UNIVERSAL.addEntities(Wraith.class, Fanatic.class, Piranha.class,
@@ -251,7 +251,7 @@ public enum Bestiary {
                 Crownslayer_shadow.class,
                 Elemental.ChaosElemental.class, RipperDemon.class);
 
-        QUEST.addEntities(FetidSlug.class, GnollTrickster.class,
+        QUEST.addEntities(FetidSlug.class, GnollTrickster.class,ReunionDefender.class,
                 Elemental.NewbornFireElemental.class, RotLasher.class, RotHeart.class);
 
         NEUTRAL.addEntities(Ghost.class, RatKing.class, LANCET2.class,
