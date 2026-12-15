@@ -26,12 +26,12 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TimekeepersHourglass;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfPassage;
-import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.plants.Swiftthistle;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -39,24 +39,28 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
+import com.watabou.utils.Random;
+
+import java.util.ArrayList;
 
 public class BeaconOfReturning extends Spell {
-	
+
 	{
 		image = ItemSpriteSheet.RETURN_BEACON;
 	}
-	
+
 	public int returnDepth	= -1;
 	public int returnPos;
-	
+
 	@Override
 	protected void onCast(final Hero hero) {
-		
+
 		if (returnDepth == -1){
 			setBeacon(hero);
 		} else {
@@ -73,45 +77,45 @@ public class BeaconOfReturning extends Spell {
 					}
 				}
 			});
-			
+
 		}
 	}
-	
+
 	//we reset return depth when beacons are dropped to prevent
 	//having two stacks of beacons with different return locations
-	
+
 	@Override
 	protected void onThrow(int cell) {
 		returnDepth = -1;
 		super.onThrow(cell);
 	}
-	
+
 	@Override
 	public void doDrop(Hero hero) {
 		returnDepth = -1;
 		super.doDrop(hero);
 	}
-	
+
 	private void setBeacon(Hero hero ){
 		returnDepth = Dungeon.depth;
 		returnPos = hero.pos;
-		
+
 		hero.spend( 1f );
 		hero.busy();
-		
+
 		GLog.i( Messages.get(this, "set") );
-		
+
 		hero.sprite.operate( hero.pos );
 		Sample.INSTANCE.play( Assets.Sounds.BEACON );
 		updateQuickslot();
 	}
-	
+
 	private void returnBeacon( Hero hero ){
-        if (Dungeon.bossLevel() || Dungeon.isInRhodes() || Dungeon.depth >= 31) {
+		if (!Dungeon.interfloorTeleportAllowed() || Dungeon.depth >= 31) {
 			GLog.w( Messages.get(this, "preventing") );
 			return;
 		}
-		
+
 		for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
 			Char ch = Actor.findChar(hero.pos + PathFinder.NEIGHBOURS8[i]);
 			if (ch != null && ch.alignment == Char.Alignment.ENEMY) {
@@ -119,43 +123,60 @@ public class BeaconOfReturning extends Spell {
 				return;
 			}
 		}
-		
+
 		if (returnDepth == Dungeon.depth) {
-			if (!Dungeon.level.passable[returnPos] && !Dungeon.level.avoid[returnPos]){
-				returnPos = Dungeon.level.entrance();
-			}
-			ScrollOfTeleportation.appear( hero, returnPos );
-			for(Mob m : Dungeon.level.mobs){
-				if (m.pos == hero.pos){
-					//displace mob
-					for(int i : PathFinder.NEIGHBOURS8){
-						if (Actor.findChar(m.pos+i) == null && Dungeon.level.passable[m.pos + i]){
-							m.pos += i;
-							m.sprite.point(m.sprite.worldToCamera(m.pos));
-							break;
-						}
+
+			Char existing = Actor.findChar(returnPos);
+			if (existing != null && existing != hero){
+				Char toPush = Char.hasProp(existing, Char.Property.IMMOVABLE) ? hero : existing;
+
+				ArrayList<Integer> candidates = new ArrayList<>();
+				for (int n : PathFinder.NEIGHBOURS8) {
+					int cell = returnPos + n;
+					if (!Dungeon.level.solid[cell] && Actor.findChar( cell ) == null
+							&& (!Char.hasProp(toPush, Char.Property.LARGE) || Dungeon.level.openSpace[cell])) {
+						candidates.add( cell );
 					}
 				}
+				if (!candidates.isEmpty()){
+					int cell = Random.element(candidates);
+					if (toPush == hero){
+						returnPos = cell;
+					} else {
+						Actor.add( new Pushing( toPush, toPush.pos, cell ) );
+						toPush.pos = cell;
+						Dungeon.level.occupyCell(toPush);
+					}
+				} else {
+					GLog.w( Messages.get(ScrollOfTeleportation.class, "no_tele") );
+					return;
+				}
 			}
-			Dungeon.level.occupyCell(hero );
-			Dungeon.observe();
-			GameScene.updateFog();
+
+			if (ScrollOfTeleportation.teleportToLocation(hero, returnPos)){
+				hero.spendAndNext( 1f );
+			} else {
+				return;
+			}
+
 		} else {
-			
+
+			Invisibility.dispel();
 			Buff buff = Dungeon.hero.buff(TimekeepersHourglass.timeFreeze.class);
 			if (buff != null) buff.detach();
 			buff = Dungeon.hero.buff(Swiftthistle.TimeBubble.class);
 			if (buff != null) buff.detach();
-			
+
 			InterlevelScene.mode = InterlevelScene.Mode.RETURN;
 			InterlevelScene.returnDepth = returnDepth;
+			InterlevelScene.returnBranch = 0;
 			InterlevelScene.returnPos = returnPos;
 			Game.switchScene( InterlevelScene.class );
 		}
 		detach(hero.belongings.backpack);
-        Catalog.countUse(getClass());
+		Catalog.countUse(getClass());
 	}
-	
+
 	@Override
 	public String desc() {
 		String desc = super.desc();
@@ -164,17 +185,17 @@ public class BeaconOfReturning extends Spell {
 		}
 		return desc;
 	}
-	
+
 	private static final ItemSprite.Glowing WHITE = new ItemSprite.Glowing( 0xFFFFFF );
-	
+
 	@Override
 	public ItemSprite.Glowing glowing() {
 		return returnDepth != -1 ? WHITE : null;
 	}
-	
+
 	private static final String DEPTH	= "depth";
 	private static final String POS		= "pos";
-	
+
 	@Override
 	public void storeInBundle( Bundle bundle ) {
 		super.storeInBundle( bundle );
@@ -183,31 +204,31 @@ public class BeaconOfReturning extends Spell {
 			bundle.put( POS, returnPos );
 		}
 	}
-	
+
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle(bundle);
 		returnDepth	= bundle.getInt( DEPTH );
 		returnPos	= bundle.getInt( POS );
 	}
-	
+
 	@Override
 	public int value() {
 		//prices of ingredients, divided by output quantity
 		return Math.round(quantity * ((50 + 40) / 5f));
 	}
-	
+
 	public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe.SimpleRecipe {
-		
+
 		{
 			inputs =  new Class[]{ScrollOfPassage.class, ArcaneCatalyst.class};
 			inQuantity = new int[]{1, 1};
-			
+
 			cost = 10;
-			
+
 			output = BeaconOfReturning.class;
 			outQuantity = 5;
 		}
-		
+
 	}
 }

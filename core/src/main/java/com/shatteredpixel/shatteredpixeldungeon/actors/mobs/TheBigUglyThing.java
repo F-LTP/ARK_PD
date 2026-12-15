@@ -230,13 +230,13 @@ public class TheBigUglyThing extends Mob {
 
             Ballistica trajectory = new Ballistica(pos, Dungeon.hero.pos, Ballistica.STOP_TARGET);
             trajectory = new Ballistica(trajectory.collisionPos, trajectory.path.get(trajectory.path.size() - 1), Ballistica.PROJECTILE);
-            WandOfBlastWave.throwChar(Dungeon.hero, trajectory, 3); // 넉백 효과
+            WandOfBlastWave.throwChar(Dungeon.hero, trajectory, 3, true, true, this); // 넉백 효과
 
             summonEnemy.pos = summonpos;
             GameScene.add(summonEnemy, 1f);
             if (summonpos == Dungeon.hero.pos)  ScrollOfTeleportation.teleportChar_unobstructed(summonEnemy);
 
-                    summoncooldown = 10;
+            summoncooldown = 10;
 
             return true;
         }

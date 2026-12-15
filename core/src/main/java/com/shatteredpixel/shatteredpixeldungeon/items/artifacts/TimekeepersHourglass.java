@@ -71,8 +71,9 @@ public class TimekeepersHourglass extends Artifact {
 	@Override
 	public ArrayList<String> actions( Hero hero ) {
 		ArrayList<String> actions = super.actions( hero );
-		if (isEquipped( hero ) && charge > 0 && !cursed)
+		if (isEquipped( hero ) && !cursed && (charge > 0 || activeBuff != null)) {
 			actions.add(AC_ACTIVATE);
+		}
 		return actions;
 	}
 
@@ -111,10 +112,10 @@ public class TimekeepersHourglass extends Artifact {
 									GLog.i( Messages.get(TimekeepersHourglass.class, "onfreeze") );
 									GameScene.flash(0x80FFFFFF);
 									Sample.INSTANCE.play(Assets.Sounds.TIMESTOP);
-
 									activeBuff = new timeFreeze();
 									Talent.onArtifactUsed(Dungeon.hero);
 									activeBuff.attachTo(Dungeon.hero);
+									charge--;
 									((timeFreeze)activeBuff).processTime(0f);
 								}
 							}
@@ -261,7 +262,6 @@ public class TimekeepersHourglass extends Artifact {
                 Invisibility.dispel();
 
 				int usedCharge = Math.min(charge, 2);
-				//buffs always act last, so the stasis buff should end a turn early.
 				spend(5*usedCharge);
 
 				//shouldn't punish the player for going into stasis frequently
@@ -319,7 +319,7 @@ public class TimekeepersHourglass extends Artifact {
 			type = buffType.POSITIVE;
 		}
 
-		float turnsToCost = 0f;
+		float turnsToCost = 2f;
 
 		ArrayList<Integer> presses = new ArrayList<>();
 
@@ -334,7 +334,7 @@ public class TimekeepersHourglass extends Artifact {
 
 			updateQuickslot();
 
-			if (charge < 0){
+			if (charge < 0 || charge == 0 && turnsToCost <= 0){
 				charge = 0;
 				detach();
 			}

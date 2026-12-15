@@ -37,6 +37,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.features.Door;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.TenguDartTrap;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
@@ -46,7 +47,6 @@ import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Callback;
 import com.watabou.utils.PathFinder;
-import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 
 public class WandOfBlastWave extends DamageWand {
@@ -57,61 +57,58 @@ public class WandOfBlastWave extends DamageWand {
 		collisionProperties = Ballistica.PROJECTILE;
 	}
 
-	public int min(int lvl){
-		return 1+lvl;
+	public int min(int lvl) {
+		return 1 + lvl;
 	}
 
-	public int max(int lvl){
-		return 3+3*lvl + RingOfAmplified.DamageBonus(Dungeon.hero) * 3;
+	public int max(int lvl) {
+		return 3 + 3 * lvl + RingOfAmplified.DamageBonus(Dungeon.hero) * 3;
 	}
 
 	@Override
 	protected void onZap(Ballistica bolt) {
-		Sample.INSTANCE.play( Assets.Sounds.BLAST );
+		Sample.INSTANCE.play(Assets.Sounds.BLAST);
 		BlastWave.blast(bolt.collisionPos);
 
 		//presses all tiles in the AOE first, with the exception of tengu dart traps
-		for (int i : PathFinder.NEIGHBOURS9){
-			if (!(Dungeon.level.traps.get(bolt.collisionPos+i) instanceof TenguDartTrap)) {
+		for (int i : PathFinder.NEIGHBOURS9) {
+			if (!(Dungeon.level.traps.get(bolt.collisionPos + i) instanceof TenguDartTrap)) {
 				Dungeon.level.pressCell(bolt.collisionPos + i);
 			}
 		}
 
 		//throws other chars around the center.
-		for (int i  : PathFinder.NEIGHBOURS8){
+		for (int i : PathFinder.NEIGHBOURS8) {
 			Char ch = Actor.findChar(bolt.collisionPos + i);
 
-			if (ch != null){
+			if (ch != null) {
 				processSoulMark(ch, chargesPerCast());
 				if (ch.alignment != Char.Alignment.ALLY) ch.damage(damageRoll(), this);
 
 				if (ch.isAlive() && ch.pos == bolt.collisionPos + i) {
 					Ballistica trajectory = new Ballistica(ch.pos, ch.pos + i, Ballistica.MAGIC_BOLT);
 					int strength = 1 + Math.round(buffedLvl() / 2f);
-					throwChar(ch, trajectory, strength, false);
-				} else if (ch == Dungeon.hero){
-					Dungeon.fail( getClass() );
-					GLog.n( Messages.get( this, "ondeath") );
+					throwChar(ch, trajectory, strength, false, true, this);
 				}
 			}
 		}
 
 		//throws the char at the center of the blast
 		Char ch = Actor.findChar(bolt.collisionPos);
-		if (ch != null){
+		if (ch != null) {
 			processSoulMark(ch, chargesPerCast());
 			ch.damage(damageRoll(), this);
 
-			if (ch.isAlive() && bolt.path.size() > bolt.dist+1 && ch.pos == bolt.collisionPos) {
+			if (ch.isAlive() && bolt.path.size() > bolt.dist + 1 && ch.pos == bolt.collisionPos) {
 				Ballistica trajectory = new Ballistica(ch.pos, bolt.path.get(bolt.dist + 1), Ballistica.MAGIC_BOLT);
 				int strength = buffedLvl() + 3;
-				throwChar(ch, trajectory, strength, false);
+				throwChar(ch, trajectory, strength, false, true, this);
 			}
 		}
-		
+
 	}
 
-	public static void throwChar(final Char ch, final Ballistica trajectory, int power){
+	public static void throwChar(final Char ch, final Ballistica trajectory, int power) {
 		throwChar(ch, trajectory, power, true);
 	}
 
@@ -121,7 +118,12 @@ public class WandOfBlastWave extends DamageWand {
 	}
 
 	public static void throwChar(final Char ch, final Ballistica trajectory, int power,
-	                             boolean closeDoors, boolean collideDmg){
+	                             boolean closeDoors, boolean collideDmg) {
+		throwChar(ch, trajectory, power, closeDoors, collideDmg, null);
+	}
+
+	public static void throwChar(final Char ch, final Ballistica trajectory, int power,
+	                             boolean closeDoors, boolean collideDmg, Object cause) {
 		if (ch.properties().contains(Char.Property.BOSS)) {
 			power /= 2;
 		}
@@ -130,20 +132,21 @@ public class WandOfBlastWave extends DamageWand {
 
 		boolean collided = dist == trajectory.dist;
 
-		if (dist == 0 || ch.properties().contains(Char.Property.IMMOVABLE) || ch.properties().contains(Char.Property.NO_KNOCKBACK)) return;
+		if (dist <= 0 || ch.properties().contains(Char.Property.IMMOVABLE) || ch.properties().contains(Char.Property.NO_KNOCKBACK))
+			return;
 
 		//large characters cannot be moved into non-open space
 		if (Char.hasProp(ch, Char.Property.LARGE)) {
 			for (int i = 1; i <= dist; i++) {
-				if (!Dungeon.level.openSpace[trajectory.path.get(i)]){
-					dist = i-1;
+				if (!Dungeon.level.openSpace[trajectory.path.get(i)]) {
+					dist = i - 1;
 					collided = true;
 					break;
 				}
 			}
 		}
 
-		if (Actor.findChar(trajectory.path.get(dist)) != null){
+		if (Actor.findChar(trajectory.path.get(dist)) != null) {
 			dist--;
 			collided = true;
 		}
@@ -160,38 +163,59 @@ public class WandOfBlastWave extends DamageWand {
 
 		Actor.addDelayed(new Pushing(ch, ch.pos, newPos, new Callback() {
 			public void call() {
-				if (initialpos != ch.pos) {
-					//something caused movement before pushing resolved, cancel to be safe.
+				if (initialpos != ch.pos || Actor.findChar(newPos) != null) {
+					//something caused movement or added chars before pushing resolved, cancel to be safe.
 					ch.sprite.place(ch.pos);
 					return;
 				}
 				int oldPos = ch.pos;
 				ch.pos = newPos;
-				if (finalCollided && ch.isActive()) {//change from budding
-					ch.damage(Random.NormalIntRange(finalDist, 2*finalDist), this);
-					if (ch.isActive())
-						Paralysis.prolong(ch, Paralysis.class, 1 + finalDist/2f);
+				if (finalCollided && ch.isActive()) {
+					ch.damage(Random.NormalIntRange(finalDist, 2 * finalDist), new Knockback());
+					if (ch.isActive()) {
+						Paralysis.prolong(ch, Paralysis.class, 1 + finalDist / 2f);
+					} else if (ch == Dungeon.hero) {
+						GLog.n(Messages.get(WandOfBlastWave.class, "knockback_ondeath"));
+						if (cause == null) Dungeon.fail(Knockback.class);
+						else Dungeon.fail(cause instanceof Class ? (Class) cause : cause.getClass());
+					}
 				}
-				if (closeDoors && Dungeon.level.map[oldPos] == Terrain.OPEN_DOOR){
+				if (closeDoors && Dungeon.level.map[oldPos] == Terrain.OPEN_DOOR) {
 					Door.leave(oldPos);
 				}
 				Dungeon.level.occupyCell(ch);
-				if (ch == Dungeon.hero){
-					//FIXME currently no logic here if the throw effect kills the hero
+				if (ch == Dungeon.hero) {
 					Dungeon.observe();
+					GameScene.updateFog();
 				}
 			}
 		}), -1);
 	}
 
+	public static class Knockback {}
+
 	@Override
 	public void onHit(MagesStaff staff, Char attacker, Char defender, int damage) {
-		new Elastic().proc(staff, attacker, defender, damage);
+		//delayed so a regular elastic enchantment on the staff fully resolves first
+		Actor.addDelayed(new Actor() {
+			{
+				actPriority = VFX_PRIO - 1;
+			}
+
+			@Override
+			protected boolean act() {
+				Actor.remove(this);
+				if (defender.isAlive()) {
+					new Elastic().proc(staff, attacker, defender, damage);
+				}
+				return true;
+			}
+		}, -1);
 	}
 
 	@Override
 	protected void fx(Ballistica bolt, Callback callback) {
-		MagicMissile.boltFromChar( curUser.sprite.parent,
+		MagicMissile.boltFromChar(curUser.sprite.parent,
 				MagicMissile.FORCE,
 				curUser.sprite,
 				bolt.collisionPos,
@@ -205,7 +229,7 @@ public class WandOfBlastWave extends DamageWand {
 
 		private float time;
 
-		public BlastWave(){
+		public BlastWave() {
 			super(Effects.get(Effects.Type.RIPPLE));
 			origin.set(width / 2, height / 2);
 		}
@@ -228,7 +252,7 @@ public class WandOfBlastWave extends DamageWand {
 			} else {
 				float p = time / TIME_TO_FADE;
 				alpha(p);
-				scale.y = scale.x = (1-p)*3;
+				scale.y = scale.x = (1 - p) * 3;
 			}
 		}
 

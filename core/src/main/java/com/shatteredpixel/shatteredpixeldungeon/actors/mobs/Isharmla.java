@@ -92,7 +92,7 @@ public class Isharmla extends Mob {
 
         Ballistica trajectory = new Ballistica(pos, Dungeon.hero.pos, Ballistica.STOP_TARGET);
         trajectory = new Ballistica(trajectory.collisionPos, trajectory.path.get(trajectory.path.size() - 1), Ballistica.PROJECTILE);
-        WandOfBlastWave.throwChar(Dungeon.hero, trajectory, 6); // 넉백 효과
+        WandOfBlastWave.throwChar(Dungeon.hero, trajectory, 6, true, true, this); // 넉백 효과
         IsharmlaSeabornHead.resetBoss();
 
         IsharmlaSeabornHead boss1 = new IsharmlaSeabornHead();
