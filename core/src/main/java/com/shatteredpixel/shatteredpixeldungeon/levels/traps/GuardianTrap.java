@@ -81,6 +81,7 @@ public class GuardianTrap extends Trap {
 
 			weapon.enchant(null);
 			weapon.degrade(weapon.level());
+			levelGenStatue = false;
 		}
 
 		@Override

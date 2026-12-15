@@ -31,9 +31,5 @@ public class HallucinationTrap extends Trap {
             Buff.affect(c, Hallucination.class).set(Hallucination.DURATION);
         }
 
-        if (Dungeon.level.heroFOV[pos]) {
-            Sample.INSTANCE.play( Assets.Sounds.TRAP );
-        }
-
     }
 }

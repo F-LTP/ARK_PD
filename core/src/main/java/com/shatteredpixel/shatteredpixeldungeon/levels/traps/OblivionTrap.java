@@ -27,9 +27,5 @@ public class OblivionTrap extends Trap {
             Buff.affect(c, Oblivion.class, Oblivion.DURATION);
         }
 
-        if (Dungeon.level.heroFOV[pos]) {
-            Sample.INSTANCE.play( Assets.Sounds.TRAP );
-        }
-
     }
 }
