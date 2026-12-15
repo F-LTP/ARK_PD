@@ -190,7 +190,7 @@ public class MiniShopRoom extends SecretRoom {
         ArrayList<Item> noIngredients = new ArrayList<>();
         Item item = recipe.sampleOutput(noIngredients);
         item.cursed = false;
-        item.identify();
+        item.identify(false);
         priceOverrides.put(item, craftedPrice(item, recipe.cost(noIngredients)));
         itemsToSpawn.add(item);
     }
