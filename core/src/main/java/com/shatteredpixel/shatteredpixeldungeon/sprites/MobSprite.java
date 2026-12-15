@@ -66,8 +66,8 @@ public class MobSprite extends CharSprite {
 		if (health != null){
 			health.killAndErase();
 		}
-		
-		parent.add( new ScaleTweener( this, new PointF( 0, 0 ), FALL_TIME ) {
+
+		if (parent != null) parent.add( new ScaleTweener( this, new PointF( 0, 0 ), FALL_TIME ) {
 			@Override
 			protected void onComplete() {
 				MobSprite.this.killAndErase();
