@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DM300;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.TextureFilm;
@@ -92,7 +93,7 @@ public class MudrockSprite extends MobSprite {
         play(zap);
 
         MagicMissile.boltFromChar(parent,
-                MagicMissile.TOXIC_VENT,
+                MagicMissile.SPECK + Speck.TOXIC,
                 this,
                 cell,
                 new Callback() {
