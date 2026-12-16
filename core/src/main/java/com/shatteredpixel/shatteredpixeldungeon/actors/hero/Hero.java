@@ -2662,7 +2662,7 @@ public class Hero extends Char {
                 if (fieldOfView[p] && p != pos) {
 
                     if (intentional) {
-                        GameScene.effectOverFog(new CheckedCell(p, pos));
+                        GameScene.checkedCell(p, pos);
                     }
 
                     if (Dungeon.level.secret[p]) {

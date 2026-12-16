@@ -33,26 +33,33 @@ public abstract class InventoryScroll extends Scroll {
 
 	protected String inventoryTitle = Messages.get(this, "inv_title");
 	protected WndBag.Mode mode = WndBag.Mode.ALL;
-	
+
 	@Override
 	public void doRead() {
-		
+
 		if (!isKnown()) {
 			identify();
 			identifiedByUse = true;
 		} else {
 			identifiedByUse = false;
 		}
-		
+
 		GameScene.selectItem( itemSelector, mode, inventoryTitle );
 	}
-	
+
 	private void confirmCancelation() {
-		GameScene.show( new WndOptions( Messages.titleCase(name()), Messages.get(this, "warning"),
-				Messages.get(this, "yes"), Messages.get(this, "no") ) {
-			@Override
-			protected void onSelect( int index ) {
-				switch (index) {
+		GameScene.show( new WndConfirmCancel() );
+	}
+
+	public class WndConfirmCancel extends WndOptions{
+
+		public WndConfirmCancel(){
+			super( Messages.titleCase(name()), Messages.get(InventoryScroll.this, "warning"),
+					Messages.get(InventoryScroll.this, "yes"), Messages.get(InventoryScroll.this, "no") );
+		}
+		@Override
+		protected void onSelect( int index ) {
+			switch (index) {
 				case 0:
 					curUser.spendAndNext( TIME_TO_READ );
 					identifiedByUse = false;
@@ -60,40 +67,52 @@ public abstract class InventoryScroll extends Scroll {
 				case 1:
 					GameScene.selectItem( itemSelector, mode, inventoryTitle );
 					break;
-				}
 			}
-			public void onBackPressed() {}
-		} );
+		}
+		public void onBackPressed() {}
+
+		public WndBag.Listener getItemSelector(){
+			return itemSelector;
+		}
+
+		public WndBag.Mode getMode(){
+			return mode;
+		}
+
+		public String getTitle(){
+			return inventoryTitle;
+		}
+
 	}
-	
+
 	protected abstract void onItemSelected( Item item );
-	
+
 	protected static boolean identifiedByUse = false;
 	protected static WndBag.Listener itemSelector = new WndBag.Listener() {
 		@Override
 		public void onSelect( Item item ) {
-			
+
 			//FIXME this safety check shouldn't be necessary
 			//it would be better to eliminate the curItem static variable.
 			if (!(curItem instanceof InventoryScroll)){
 				return;
 			}
-			
+
 			if (item != null) {
-				
+
 				((InventoryScroll)curItem).onItemSelected( item );
 				((InventoryScroll)curItem).readAnimation();
-				
+
 				Sample.INSTANCE.play( Assets.Sounds.READ );
-				
+
 			} else if (identifiedByUse && !((Scroll)curItem).anonymous) {
-				
+
 				((InventoryScroll)curItem).confirmCancelation();
-				
+
 			} else if (!((Scroll)curItem).anonymous) {
-				
+
 				curItem.collect( curUser.belongings.backpack );
-				
+
 			}
 		}
 	};
