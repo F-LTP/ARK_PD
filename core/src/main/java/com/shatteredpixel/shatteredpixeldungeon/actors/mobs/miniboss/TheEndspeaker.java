@@ -53,8 +53,6 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
-import lombok.Getter;
-
 public class TheEndspeaker extends Mob {
     {
         spriteClass = Status.getSprite();
@@ -523,13 +521,16 @@ public class TheEndspeaker extends Mob {
      */
     public static class RampUpStacks extends Buff {
 
-        @Getter
         private int stacks = 0;
         private int turnsWithoutDamage = 0;
 
         {
             type = buffType.POSITIVE;
             announced = true;
+        }
+
+        public int getStacks() {
+            return stacks;
         }
 
         @Override
