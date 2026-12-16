@@ -50,15 +50,9 @@ public class Fadeleaf extends Plant {
 		if (ch instanceof Hero) {
 			
 			((Hero)ch).curAction = null;
-			
-			if (((Hero) ch).subClass == HeroSubClass.WARDEN){
-				
-				if (Dungeon.bossLevel() || Dungeon.depth == 31) {
-					GLog.w( Messages.get(ScrollOfTeleportation.class, "no_tele") );
-					return;
-					
-				}
-				
+
+			if (((Hero) ch).subClass == HeroSubClass.WARDEN && Dungeon.interfloorTeleportAllowed()){
+
 				Buff buff = Dungeon.hero.buff(TimekeepersHourglass.timeFreeze.class);
 				if (buff != null) buff.detach();
 				buff = Dungeon.hero.buff(Swiftthistle.TimeBubble.class);
