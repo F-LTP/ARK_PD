@@ -24,8 +24,6 @@ package com.shatteredpixel.shatteredpixeldungeon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
-import com.shatteredpixel.shatteredpixeldungeon.utils.DungeonSeed;
-import com.watabou.noosa.Game;
 import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.GameSettings;
@@ -300,19 +298,8 @@ public class SPDSettings extends GameSettings {
 
 	//Connectivity
 
-	public static final String KEY_NEWS     = "news";
 	public static final String KEY_UPDATES	= "updates";
 	public static final String KEY_WIFI     = "wifi";
-
-	public static final String KEY_NEWS_LAST_READ = "news_last_read";
-
-	public static void news(boolean value){
-		put(KEY_NEWS, value);
-	}
-
-	public static boolean news(){
-		return getBoolean(KEY_NEWS, true);
-	}
 
 	public static void updates(boolean value){
 		put(KEY_UPDATES, value);
@@ -330,14 +317,6 @@ public class SPDSettings extends GameSettings {
 		return getBoolean(KEY_WIFI, true);
 	}
 
-	public static void newsLastRead(long lastRead){
-		put(KEY_NEWS_LAST_READ, lastRead);
-	}
-
-	public static long newsLastRead(){
-		return getLong(KEY_NEWS_LAST_READ, 0);
-	}
-	
 	//Window management (desktop only atm)
 	
 	public static final String KEY_WINDOW_WIDTH     = "window_width";

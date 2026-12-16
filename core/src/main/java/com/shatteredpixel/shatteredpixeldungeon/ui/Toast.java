@@ -23,6 +23,7 @@ package com.shatteredpixel.shatteredpixeldungeon.ui;
 
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.watabou.input.GameAction;
 import com.watabou.noosa.NinePatch;
 import com.watabou.noosa.ui.Component;
 
@@ -32,7 +33,7 @@ public class Toast extends Component {
 	private static final float MARGIN_VER	= 2;
 
 	protected NinePatch bg;
-	protected SimpleButton close;
+	protected IconButton close;
 	protected RenderedTextBlock text;
 
 	public Toast( String text ) {
@@ -50,28 +51,34 @@ public class Toast extends Component {
 		bg = Chrome.get( Chrome.Type.TOAST_TR );
 		add( bg );
 
-		close = new SimpleButton( Icons.get( Icons.CLOSE ) ) {
+		close = new IconButton( Icons.get( Icons.CLOSE ) ) {
 			protected void onClick() {
 				onClose();
 			}
+
+			@Override
+			public GameAction keyAction() {
+				return GameAction.BACK;
+			}
 		};
+		close.setSize(close.icon.width(), close.icon.height());
 		add( close );
 
 		text = PixelScene.renderTextBlock(8);
 		add( text );
 	}
-	
+
 	@Override
 	protected void layout() {
 		super.layout();
-		
+
 		bg.x = x;
 		bg.y = y;
 		bg.size( width, height );
-		
+
 		close.setPos(
-			bg.x + bg.width() - bg.marginHor() / 2f - MARGIN_HOR - close.width(),
-			y + (height - close.height()) / 2f );
+				bg.x + bg.width() - bg.marginHor() / 2f - MARGIN_HOR - close.width(),
+				y + (height - close.height()) / 2f );
 		PixelScene.align(close);
 
 		text.setPos(close.left() - MARGIN_HOR - text.width(), y + (height - text.height()) / 2);
@@ -81,6 +88,6 @@ public class Toast extends Component {
 	public void text( String txt ) {
 		text.text( txt );
 	}
-	
+
 	protected void onClose() {}
 }

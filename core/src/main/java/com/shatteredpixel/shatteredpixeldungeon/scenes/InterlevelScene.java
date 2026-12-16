@@ -172,11 +172,8 @@ public class InterlevelScene extends PixelScene {
         else if (loadingDepth <= 35) loadingAsset = Assets.Interfaces.LOADING_SIESTA;
         else loadingAsset = Assets.Interfaces.SHADOW;
 
-        //slow down transition when displaying an install prompt
-        if (Updates.isInstallable()) {
-            fadeTime += 0.5f; //adds 1 second total
-            //speed up transition when debugging
-        } else if (DeviceCompat.isDebug() || Dungeon.isChallenged(Challenges.TEST)) {
+        //speed up transition when debugging
+        if (DeviceCompat.isDebug() || Dungeon.isChallenged(Challenges.TEST)) {
             fadeTime = 0f;
         }
 
@@ -230,30 +227,6 @@ public class InterlevelScene extends PixelScene {
         );
         align(message);
         add(message);
-
-        if (Updates.isInstallable()) {
-            StyledButton install = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(this, "install")) {
-                @Override
-                public void update() {
-                    super.update();
-                    float p = timeLeft / fadeTime;
-                    if (phase == Phase.FADE_IN) alpha(1 - p);
-                    else if (phase == Phase.FADE_OUT) alpha(p);
-                    else alpha(1);
-                }
-
-                @Override
-                protected void onClick() {
-                    super.onClick();
-                    Updates.launchInstall();
-                }
-            };
-            install.icon(Icons.get(Icons.CHANGES));
-            install.textColor(Window.ARKPD_COLOR);
-            install.setSize(install.reqWidth() + 5, 20);
-            install.setPos(insets.left + (w - install.width()) / 2, (insets.top + h - message.bottom()) / 3 + message.bottom());
-            add(install);
-        }
 
         phase = Phase.FADE_IN;
         timeLeft = fadeTime;
