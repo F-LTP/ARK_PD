@@ -60,6 +60,8 @@ import com.watabou.noosa.NoosaScript;
 import com.watabou.noosa.NoosaScriptNoLighting;
 import com.watabou.noosa.SkinnedBlock;
 import com.watabou.utils.DeviceCompat;
+import com.watabou.utils.PlatformSupport;
+import com.watabou.utils.RectF;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -219,9 +221,12 @@ public class InterlevelScene extends PixelScene {
         String text = Messages.get(Mode.class, mode.name());
 
         message = PixelScene.renderTextBlock(text, 9);
+        RectF insets = Game.platform.getSafeInsets(PlatformSupport.INSET_BLK).scale(1f / defaultZoom);
+        float w = Camera.main.width - insets.left - insets.right;
+        float h = Camera.main.height - insets.top - insets.bottom;
         message.setPos(
-                (Camera.main.width - message.width()) / 2,
-                (Camera.main.height - message.height()) / 2
+                insets.left + (w - message.width()) / 2,
+                insets.top + (h - message.height()) / 2
         );
         align(message);
         add(message);
@@ -246,7 +251,7 @@ public class InterlevelScene extends PixelScene {
             install.icon(Icons.get(Icons.CHANGES));
             install.textColor(Window.ARKPD_COLOR);
             install.setSize(install.reqWidth() + 5, 20);
-            install.setPos((Camera.main.width - install.width()) / 2, (Camera.main.height - message.bottom()) / 3 + message.bottom());
+            install.setPos(insets.left + (w - install.width()) / 2, (insets.top + h - message.bottom()) / 3 + message.bottom());
             add(install);
         }
 
