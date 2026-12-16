@@ -260,16 +260,6 @@ public enum Talent {
 		public int icon() {
 			return BuffIndicator.MARK;
 		}
-
-		@Override
-		public String toString() {
-			return Messages.get(this, "name");
-		}
-
-		@Override
-		public String desc() {
-			return Messages.get(this, "desc", dispTurns());
-		}
 	};
 
 	public static class RadiantHeroCooldown extends FlavourBuff{
@@ -278,15 +268,6 @@ public enum Talent {
 			return BuffIndicator.COOL_TIME;
 		}
 
-		@Override
-		public String toString() {
-			return Messages.get(this, "name");
-		}
-
-		@Override
-		public String desc() {
-			return Messages.get(this, "desc", dispTurns());
-		}
 	};
 
 	public static class MyWishCooldown extends FlavourBuff{
@@ -295,15 +276,6 @@ public enum Talent {
 			return BuffIndicator.COOL_TIME;
 		}
 
-		@Override
-		public String toString() {
-			return Messages.get(this, "name");
-		}
-
-		@Override
-		public String desc() {
-			return Messages.get(this, "desc", dispTurns());
-		}
 	};
 
 	public static class LightClockCooldown extends FlavourBuff{
@@ -312,15 +284,6 @@ public enum Talent {
 			return BuffIndicator.COOL_TIME;
 		}
 
-		@Override
-		public String toString() {
-			return Messages.get(this, "name");
-		}
-
-		@Override
-		public String desc() {
-			return Messages.get(this, "desc", dispTurns());
-		}
 	};
 
 	int icon;

@@ -81,11 +81,6 @@ public class Combo extends Buff implements ActionIndicator.Action {
 	public float iconFadePercent() {
 		return Math.max(0, (initialComboTime - comboTime)/ initialComboTime);
 	}
-
-	@Override
-	public String toString() {
-		return Messages.get(this, "name");
-	}
 	
 	public void hit( Char enemy ) {
 
@@ -152,11 +147,6 @@ public class Combo extends Buff implements ActionIndicator.Action {
 		return true;
 	}
 
-	@Override
-	public String desc() {
-		return Messages.get(this, "desc");
-	}
-
 	private static final String COUNT = "count";
 	private static final String TIME  = "combotime";
 	private static final String INITIAL_TIME  = "initialComboTime";
@@ -207,7 +197,7 @@ public class Combo extends Buff implements ActionIndicator.Action {
 			icon = new ItemSprite(new Item(){ {image = ItemSpriteSheet.WEAPON_HOLDER; }});
 		}
 
-        if (getHighestMove() != null) icon.tint(getHighestMove().tintColor);
+		if (getHighestMove() != null) icon.tint(getHighestMove().tintColor);
 		return icon;
 	}
 
@@ -232,7 +222,7 @@ public class Combo extends Buff implements ActionIndicator.Action {
 
 		public String desc(){
 			if (Dungeon.hero.belongings.weapon() instanceof GunWeapon) {
-                if (name().equals("FURY") || name().equals("CRUSH") || name().equals("SLAM")) return Messages.get(this, name()+"_desc2");
+				if (name().equals("FURY") || name().equals("CRUSH") || name().equals("SLAM")) return Messages.get(this, name()+"_desc2");
 			}
 			return Messages.get(this, name()+"_desc");
 		}

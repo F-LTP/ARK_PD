@@ -76,7 +76,7 @@ public class Hunger extends Buff implements Hero.Doom {
 					target.damage( (int)partialDamage, this);
 					partialDamage -= (int)partialDamage;
 				}
-
+				
 			} else {
 
 				float newLevel = level + STEP;
@@ -96,7 +96,7 @@ public class Hunger extends Buff implements Hero.Doom {
 				level = newLevel;
 
 			}
-
+			
 			spend( target.buff( Shadows.class ) == null ? STEP : STEP * 1.5f );
 
 		} else {

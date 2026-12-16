@@ -28,7 +28,6 @@ import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Callback;
 import com.watabou.utils.Random;
-
 public class KnightSKILL extends Buff implements ActionIndicator.Action {
     private float comboTime = 0f;
     private float initialComboTime = 5f;
@@ -51,11 +50,6 @@ public class KnightSKILL extends Buff implements ActionIndicator.Action {
     @Override
     public float iconFadePercent() {
         return Math.max(0, (initialComboTime - comboTime)/ initialComboTime);
-    }
-
-    @Override
-    public String toString() {
-        return Messages.get(this, "name");
     }
 
     public void hit( Char enemy ) {
@@ -124,6 +118,7 @@ public class KnightSKILL extends Buff implements ActionIndicator.Action {
         //pre-0.9.2
         if (bundle.contains(INITIAL_TIME))  initialComboTime = bundle.getFloat( INITIAL_TIME );
         else                                initialComboTime = 5;
+
         if (getHighestMove() != null) ActionIndicator.setAction(this);
     }
 

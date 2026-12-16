@@ -147,11 +147,7 @@ public class Brute extends Mob {
 		public int icon () {
 			return BuffIndicator.FURY;
 		}
-		
-		@Override
-		public String toString () {
-			return Messages.get(this, "name");
-		}
+
 		
 		@Override
 		public String desc () {

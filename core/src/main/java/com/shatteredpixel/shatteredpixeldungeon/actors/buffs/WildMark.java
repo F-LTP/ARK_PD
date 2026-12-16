@@ -43,7 +43,7 @@ import java.util.ArrayList;
 
 public class WildMark extends Buff implements ActionIndicator.Action {
     {
-        type = buffType.POSITIVE;
+        type = buffType.NEUTRAL;
     }
 
     private int charge = 0;
@@ -51,24 +51,22 @@ public class WildMark extends Buff implements ActionIndicator.Action {
     private float fcharge = 0;
     private final static int chargeTurn = 100;
     private final static int maxcharge = 5;
-    @Override
-    public void detach(){
-        ActionIndicator.clearAction(this);
-        super.detach();
-    }
+
     @Override
     public int icon() {
         return BuffIndicator.HEX;
     }
 
     @Override
-    public String toString() {
-        return Messages.get(this, "name");
+    public String desc() {
+        return Messages.get(this, "desc", charge, Math.floor(pcharge));
     }
 
     @Override
-    public String desc() {
-        return Messages.get(this, "desc", charge, Math.floor(pcharge));
+    public boolean act() {
+        Charged(TICK);
+        spend(TICK);
+        return true;
     }
 
     public void Charged(float time) {
@@ -85,7 +83,6 @@ public class WildMark extends Buff implements ActionIndicator.Action {
 
         if (pcharge >= chargeTurn) {
             charge++;
-			if (charge > maxcharge) charge=maxcharge;//change from budding
             pcharge -= 100;
         }
 
@@ -95,7 +92,6 @@ public class WildMark extends Buff implements ActionIndicator.Action {
 
      public void gainCharge() {
         charge++;
-		if (charge > maxcharge) charge=maxcharge;//change from budding
          ActionIndicator.setAction(this);
      }
 
@@ -120,7 +116,7 @@ public class WildMark extends Buff implements ActionIndicator.Action {
         public void onSelect(Integer target) {
 
             WildMark ss = Dungeon.hero.buff(WildMark.class);
-            if (target != null && ss.charge>0) {//change from budding
+            if (target != null) {
 
                     Ballistica shot = new Ballistica(Dungeon.hero.pos, target, Ballistica.PROJECTILE);
                     int cell = shot.collisionPos;
@@ -223,6 +219,8 @@ public class WildMark extends Buff implements ActionIndicator.Action {
     @Override
     public void restoreFromBundle(Bundle bundle) {
         super.restoreFromBundle(bundle);
+        //pre-v774 saves stored this buff dormant
+        if (cooldown() == Float.MAX_VALUE) timeToNow();
 
         charge = bundle.getInt(CHARGE);
         if (charge > 0) ActionIndicator.setAction(this);

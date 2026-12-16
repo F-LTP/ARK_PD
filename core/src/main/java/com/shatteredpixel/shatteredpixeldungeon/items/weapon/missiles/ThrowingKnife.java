@@ -97,16 +97,6 @@ public class ThrowingKnife extends MissileWeapon {
 		public int icon() {
 			return BuffIndicator.COOL_TIME;
 		}
-
-		@Override
-		public String toString() {
-			return Messages.get(this, "name");
-		}
-
-		@Override
-		public String desc() {
-			return Messages.get(this, "desc", dispTurns());
-		}
 	}
 
     //wipes stray knives from the current level and gives the rogue one if they lack it

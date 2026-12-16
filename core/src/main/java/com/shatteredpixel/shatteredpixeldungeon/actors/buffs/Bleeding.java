@@ -69,11 +69,6 @@ public class Bleeding extends Buff {
 	}
 	
 	@Override
-	public String toString() {
-		return Messages.get(this, "name");
-	}
-	
-	@Override
 	public boolean act() {
 		if (target.isAlive()) {
 			
@@ -85,8 +80,7 @@ public class Bleeding extends Buff {
 				target.damage( dmg, this );
 				if (target.sprite.visible) {
 					Splash.at( target.sprite.center(), -PointF.PI / 2, PointF.PI / 6,
-							target.sprite.blood(), Math.min( 10 * dmg / (target.HT>0?target.HT
-									:100), 10 ) );//change from budding
+							target.sprite.blood(), Math.min( 10 * dmg / target.HT, 10 ) );
 				}
 				
 				if (target == Dungeon.hero && !target.isAlive()) {
@@ -109,12 +103,11 @@ public class Bleeding extends Buff {
 	}
 
 	@Override
-	public String heroMessage() {
-		return Messages.get(this, "heromsg");
-	}
-
-	@Override
 	public String desc() {
 		return Messages.get(this, "desc", Math.round(level));
+	}
+
+	public void extend( float amount ) {
+		level += amount;
 	}
 }

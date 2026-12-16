@@ -137,16 +137,6 @@ public class NetherseaBrandguider extends Mob {
         public void tintIcon(Image icon) {
             icon.hardlight(0f, 0.6f, 0.73f);
         }
-
-        @Override
-        public String toString() {
-            return Messages.get(this, "name");
-        }
-
-        @Override
-        public String desc() {
-            return Messages.get(this, "desc");
-        }
     }
 }
 

@@ -3,10 +3,13 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.DivineAvatar;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.utils.BArray;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Image;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
@@ -30,11 +33,6 @@ public class CloserangeShot extends Buff {
         } else {
             icon.hardlight(0.5f,0.5f,0);
         }
-    }
-
-    @Override
-    public String toString() {
-        return Messages.get(this, "name");
     }
 
     @Override
@@ -63,8 +61,8 @@ public class CloserangeShot extends Buff {
                     isactive = true;
                 }}}
 
-        if (isactive) {actived = true;}
-        else {actived = false;}
+        if (isactive) actived = true;
+        else actived = false;
     }
 
     public boolean state() {
@@ -80,6 +78,8 @@ public class CloserangeShot extends Buff {
     @Override
     public void restoreFromBundle( Bundle bundle ) {
         super.restoreFromBundle( bundle );
+        //pre-v774 saves stored this buff dormant
+        if (cooldown() == Float.MAX_VALUE) timeToNow();
         actived = bundle.getBoolean( ACTIVE );
     }
 }

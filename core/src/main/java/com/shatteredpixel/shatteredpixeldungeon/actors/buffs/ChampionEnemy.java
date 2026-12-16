@@ -21,7 +21,6 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
-import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
@@ -39,7 +38,7 @@ public abstract class ChampionEnemy extends Buff {
 
 	{
 		type = buffType.POSITIVE;
-        revivePersists = true;
+		revivePersists = true;
 	}
 
 	protected int color;
@@ -56,18 +55,8 @@ public abstract class ChampionEnemy extends Buff {
 
 	@Override
 	public void fx(boolean on) {
-		if (on) target.sprite.aura( color );
+		if (on) target.sprite.aura( color, 5 );
 		else target.sprite.clearAura();
-	}
-
-	@Override
-	public String toString() {
-		return Messages.get(this, "name");
-	}
-
-	@Override
-	public String desc() {
-		return Messages.get(this, "desc");
 	}
 
 	public void onAttackProc(Char enemy ){
@@ -98,21 +87,16 @@ public abstract class ChampionEnemy extends Buff {
 		if (Dungeon.mobsToChampion <= 0) Dungeon.mobsToChampion = 8;
 
 		Dungeon.mobsToChampion--;
-		//change from budding
-//we roll for a champion enemy even if we aren't spawning one to ensure that
-		//mobsToChampion does not affect levelgen RNG (number of calls to Random.Int() is constant)
-		Class<?extends ChampionEnemy> buffCls;
-		switch (Random.Int(6)){
-			case 0: default:    buffCls = Blazing.class;      break;
-			case 1:             buffCls = Projecting.class;   break;
-			case 2:             buffCls = AntiMagic.class;    break;
-			case 3:             buffCls = Giant.class;        break;
-			case 4:             buffCls = Blessed.class;      break;
-			case 5:             buffCls = Growing.class;      break;
-		}
 
-		if (Dungeon.mobsToChampion <= 0 && Dungeon.isChallenged(Challenges.CHAMPION_ENEMIES)) {
-			Buff.affect(m, buffCls);
+		if (Dungeon.mobsToChampion <= 0){
+			switch (Random.Int(6)){
+				case 0: default:    Buff.affect(m, Blazing.class);      break;
+				case 1:             Buff.affect(m, Projecting.class);   break;
+				case 2:             Buff.affect(m, AntiMagic.class);    break;
+				case 3:             Buff.affect(m, Giant.class);        break;
+				case 4:             Buff.affect(m, Blessed.class);      break;
+				case 5:             Buff.affect(m, Growing.class);      break;
+			}
 			m.state = m.WANDERING;
 		}
 	}

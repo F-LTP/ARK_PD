@@ -39,30 +39,30 @@ public class PinCushion extends Buff {
 
 	private ArrayList<MissileWeapon> items = new ArrayList<>();
 
-    public boolean containsType(Class<? extends Item> type) {
-        for (Item item : items) {
-            if (type.isInstance(item)) return true;
-        }
-        return false;
-    }
+	public boolean containsType(Class<? extends Item> type) {
+		for (Item item : items) {
+			if (type.isInstance(item)) return true;
+		}
+		return false;
+	}
 
-    public ArrayList<MissileWeapon> getStuckItems(){
-        return new ArrayList<>(items);
-    }
+	public ArrayList<MissileWeapon> getStuckItems(){
+		return new ArrayList<>(items);
+	}
 
-    public void removeType(Class<? extends Item> type) {
-        Iterator<MissileWeapon> it = items.iterator();
-        while (it.hasNext()) {
-            if (type.isInstance(it.next())) {
-                it.remove();
-            }
-        }
-        if (items.isEmpty()) {
-            detach();
-        }
-    }
+	public void removeType(Class<? extends Item> type) {
+		Iterator<MissileWeapon> it = items.iterator();
+		while (it.hasNext()) {
+			if (type.isInstance(it.next())) {
+				it.remove();
+			}
+		}
+		if (items.isEmpty()) {
+			detach();
+		}
+	}
 
-    public void stick(MissileWeapon projectile){
+	public void stick(MissileWeapon projectile){
 		for (Item item : items){
 			if (item.isSimilar(projectile)){
 				item.merge(projectile);
@@ -105,11 +105,6 @@ public class PinCushion extends Buff {
 	@Override
 	public int icon() {
 		return BuffIndicator.PINCUSHION;
-	}
-
-	@Override
-	public String toString() {
-		return Messages.get(this, "name");
 	}
 
 	@Override

@@ -103,11 +103,6 @@ public class StoneOfAggression extends Runestone {
 			
 		}
 		
-		@Override
-		public String toString() {
-			return Messages.get(this, "name");
-		}
-		
 	}
 	
 }
