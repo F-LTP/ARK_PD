@@ -1176,6 +1176,8 @@ public class Dungeon {
 			BArray.and( passable, Dungeon.level.openSpace, passable );
 		}
 
+		ch.modifyPassable(passable);
+
 		if (chars) {
 			for (Char c : Actor.chars()) {
 				if (vis[c.pos]) {
@@ -1205,6 +1207,8 @@ public class Dungeon {
 			BArray.and( passable, Dungeon.level.openSpace, passable );
 		}
 
+		ch.modifyPassable(passable);
+
 		if (chars){
 			for (Char c : Actor.chars()) {
 				if (visible[c.pos]) {
@@ -1229,6 +1233,8 @@ public class Dungeon {
 		if (Char.hasProp(ch, Char.Property.LARGE)){
 			BArray.and( passable, Dungeon.level.openSpace, passable );
 		}
+
+		ch.modifyPassable(passable);
 
 		passable[ch.pos] = true;
 

@@ -1832,14 +1832,14 @@ public class Hero extends Char {
         if (buff(TimekeepersHourglass.timeStasis.class) != null)
             return;
 
-        //immune to damage while invulnerable (from blessed ankh)
-        if (buff(Invulnerability.class) != null) {
-            return;
-        }
-
         if (!(src instanceof Hunger || src instanceof Viscosity.DeferedDamage) && damageInterrupt) {
             interrupt();
             resting = false;
+        }
+
+        //mod: skip the hero-side procs below (thorns, twilight, shield weapon) when no damage can land
+        if (isInvulnerable(src.getClass())) {
+            return;
         }
 
         if (this.buff(Drowsy.class) != null) {
@@ -2309,14 +2309,14 @@ public class Hero extends Char {
     }
 
     @Override
-    public void add(Buff buff) {
+    public boolean add(Buff buff) {
 
         if (buff(TimekeepersHourglass.timeStasis.class) != null)
-            return;
+            return false;
 
-        super.add(buff);
+        boolean added = super.add(buff);
 
-        if (sprite != null) {
+        if (sprite != null && added) {
             String msg = buff.heroMessage();
             if (msg != null) {
                 GLog.w(msg);
@@ -2329,13 +2329,17 @@ public class Hero extends Char {
         }
 
         BuffIndicator.refreshHero();
+
+        return added;
     }
 
     @Override
-    public void remove(Buff buff) {
-        super.remove(buff);
-
-        BuffIndicator.refreshHero();
+    public boolean remove(Buff buff) {
+        if (super.remove(buff)) {
+            BuffIndicator.refreshHero();
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -2543,7 +2547,7 @@ public class Hero extends Char {
 
         super.move(step,travelling);
 
-        if (!flying) {
+        if (!flying && travelling) {
             if (Dungeon.level.water[pos]) {
                 Sample.INSTANCE.play(Assets.Sounds.WATER, 1, Random.Float(0.8f, 1.25f));
             } else if (Dungeon.level.map[pos] == Terrain.EMPTY_SP) {

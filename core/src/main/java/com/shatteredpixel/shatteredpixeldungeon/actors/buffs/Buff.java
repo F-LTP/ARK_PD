@@ -68,7 +68,7 @@ public class Buff extends Actor {
 		
 		this.target = target;
 
-		if (target.buffs().contains(this)){
+		if (target.add( this )){
 			if (target.sprite != null) fx( true );
 			return true;
 		} else {
