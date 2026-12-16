@@ -88,10 +88,11 @@ public class Messages {
 
         //store language and locale info for various string logic
         Messages.lang = lang;
+        //korean is the source (base bundle), so it fetches with the root locale but formats as korean
         Locale bundleLocal;
-        if (lang == Languages.ENGLISH){
-            locale = Locale.ENGLISH;
-            bundleLocal = Locale.ROOT; //english is source, uses root locale for fetching bundle
+        if (lang == Languages.KOREAN){
+            locale = Locale.KOREAN;
+            bundleLocal = Locale.ROOT;
         } else {
             locale = new Locale(lang.code());
             bundleLocal = locale;
