@@ -91,9 +91,9 @@ public class MidnightSword extends MeleeWeapon {
     }
 
     @Override
-    public void SPCharge(int n) {
+    public void SPCharge(float n) {
         if (Random.Int(17) < 2) {
-            arts += n;
+            arts += (int)n;
             if (artschargeCap < arts) arts = artschargeCap;
             updateQuickslot();
         }

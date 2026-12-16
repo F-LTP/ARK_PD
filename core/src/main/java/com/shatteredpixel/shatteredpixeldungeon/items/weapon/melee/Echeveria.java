@@ -44,7 +44,7 @@ import java.util.ArrayList;
 
 public class Echeveria extends MeleeWeapon{
     public static final String AC_SUMON = "SUMON";
-    public static float partialcharge_ech = 0;//change from budding
+
     {
         image = ItemSpriteSheet.ECHEVERIA;
         hitSound = Assets.Sounds.ATK_SPIRITBOW;
@@ -85,7 +85,17 @@ public class Echeveria extends MeleeWeapon{
     }
 
     @Override
-    public void SPCharge(int value) {
+    protected boolean hasPassive() {
+        return true;
+    }
+
+    @Override
+    protected void passiveTurn(Hero hero) {
+        if (hero.STR() >= STRReq()) SPCharge(1f);
+    }
+
+    @Override
+    public void SPCharge(float value) {
         if (Dungeon.bossLevel()) value = 2;
         super.SPCharge(value);
     }

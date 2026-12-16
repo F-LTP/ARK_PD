@@ -886,14 +886,6 @@ public class Hero extends Char {
     @Override
     public void spend(float time) {
         justMoved = false;
-        for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
-            int cell = pos+PathFinder.NEIGHBOURS8[i];
-            Char mob= Actor.findChar(cell);
-            if (mob!=null){
-                if (mob.alignment != Alignment.ALLY)
-                    com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Camouflage.dispelCamouflage(mob);
-            }
-        }
         TimekeepersHourglass.timeFreeze freeze = buff(TimekeepersHourglass.timeFreeze.class);
         if (freeze != null) {
             freeze.processTime(time);
@@ -906,67 +898,9 @@ public class Hero extends Char {
             return;
         }
 
-        /*CloserangeShot crshot = buff(CloserangeShot.class);
-        if (crshot != null) {
-            crshot.isActived();
-        }*/
-
-        WildMark mark = buff(WildMark.class);
-        if (mark != null) {
-            mark.Charged(time);
-        }
-        else if (subClass == HeroSubClass.WILD) Buff.affect(this, WildMark.class);
         if (Dungeon.depth > 35 && Dungeon.extrastage_Sea && Dungeon.level.seaTerrors.get(pos) != null) {
             Dungeon.level.seaTerrors.get(pos).spendTime(this, time);
         }
-
-        if (belongings.weapon() instanceof PatriotSpear) {
-            if (belongings.armor() instanceof PlateArmor) {
-                if (belongings.getItem(RingOfMight.class) != null && belongings.getItem(RingOfTenacity.class) != null) {
-                    if (belongings.getItem(RingOfTenacity.class).isEquipped(this) && belongings.getItem(RingOfMight.class).isEquipped(this)){
-                        for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
-                            if (Dungeon.level.adjacent(mob.pos, pos) && mob.alignment != Alignment.ALLY && !mob.properties().contains(Property.NPC)
-                                    && !(mob instanceof Shopkeeper) && !(mob instanceof ImpShopkeeper)) {
-                                mob.sprite.emitter().burst( ShadowParticle.CURSE, 15);
-                                Buff.affect(mob, Hex.class, 3f);
-                                int dmg = mob.HP / 8;
-                                dmg = Math.min(dmg, 30);
-                                dmg = Math.max(3, dmg);
-                                mob.damage( dmg, this );
-                            }
-                        }
-                        this.sprite.emitter().burst( ShadowParticle.UP, 2);
-                    }}}}
-
-        if (belongings.weapon() instanceof Gluttony) {
-            if (Random.Int(6) == 0) ((Gluttony) belongings.weapon()).SPCharge(1); }
-
-        if (belongings.weapon() instanceof Echeveria && STR() >= ((Echeveria) belongings.weapon()).STRReq())
-            Echeveria.partialcharge_ech+=time;//change from budding
-        if (Echeveria.partialcharge_ech >=1){//change from budding
-            ((Echeveria) belongings.weapon()).SPCharge( (int)(Echeveria.partialcharge_ech));//change from budding
-            Echeveria.partialcharge_ech-=(int)(Echeveria.partialcharge_ech);//change from budding
-        }//change from budding
-        if (belongings.weapon() instanceof Suffering && STR() >= ((Suffering) belongings.weapon()).STRReq())
-            Suffering.partialcharge_suf+=(2*time);//change from budding
-        if (Suffering.partialcharge_suf >=1){//change from budding
-            ((Suffering) belongings.weapon()).SPCharge( (int)(Suffering.partialcharge_suf));//change from budding
-            Suffering.partialcharge_suf-=(int)(Suffering.partialcharge_suf);//change from budding
-        }//change from budding
-        if (subClass == HeroSubClass.HEAT) {
-            Heat heat = buff(Heat.class);
-            if (heat == null) {
-                Buff.affect(this, Heat.class);
-            } else heat.Timeproc(time);
-        }
-        PathFinder.buildDistanceMap(pos, BArray.not(Dungeon.level.solid, null), 2);//change from budding
-        for (int cell = 0; cell < PathFinder.distance.length; cell++) {
-            if (PathFinder.distance[cell] < Integer.MAX_VALUE) {
-                Char ch = Actor.findChar(cell);
-                if (ch != null&& !(ch instanceof Hero) && ch.alignment == Alignment.ENEMY) {
-                    Buff.detach(this, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Camouflage.class); }}}//change from budding
-
-
 
         super.spend(time);
     }
