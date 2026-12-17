@@ -46,6 +46,8 @@ import com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.MagicalHolster;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRecharging;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.DamagedCylinder;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.HalfRefinedDiamond;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
@@ -404,11 +406,12 @@ public abstract class Wand extends Item {
 				n++;
 			}
 		}
+		n = HalfRefinedDiamond.levelRoll(n, true);
 		level(n);
 		curCharges += n;
 		
 		//30% chance to be cursed
-		if (Random.Float() < 0.3f) {
+		if (Random.Float() < 0.3f * HalfRefinedDiamond.curseChanceMultiplier()) {
 			cursed = true;
 		}
 
@@ -551,6 +554,8 @@ public abstract class Wand extends Item {
 										curWand.wandUsed();
 									}
 								});
+					} else if (DamagedCylinder.misfire(curUser)) {
+						curWand.wandUsed();
 					} else {
 						curWand.fx(shot, new Callback() {
 							public void call() {

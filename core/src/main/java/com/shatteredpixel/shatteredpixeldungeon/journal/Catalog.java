@@ -156,6 +156,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.spells.Recycle;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.SaltBlast;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.WeaponTransform;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.WildEnergy;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.TrinketCatalyst;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Dragonkill;
@@ -272,6 +273,7 @@ public enum Catalog {
     WANDS,
     RINGS,
     ARTIFACTS,
+    TRINKETS,
     MISC_EQUIPMENT,
     SKILLBOOK,
 
@@ -394,6 +396,8 @@ public enum Catalog {
         //unobtainable: 0-weight in Generator.ARTIFACT with no other acquisition path
         ARTIFACTS.removeItems(CapeOfThorns.class, AlchemistsToolkit.class, LloydsBeacon.class);
 
+        TRINKETS.addItems(Generator.Category.TRINKET.classes);
+
         MISC_EQUIPMENT.addItems(BrokenSeal.class, SpiritBow.class, VelvetPouch.class,
                 PotionBandolier.class, ScrollHolder.class, MagicalHolster.class,
                 FoodBag.class, Amulet.class,
@@ -457,7 +461,7 @@ public enum Catalog {
                 DewVial.class, Mushroomslices.class, W0502.class, MerchantsBeacon.class,
                 OriginiumShard.class, Pombbay.class, PortableCover.class, Bonk.class,
                 Snowsants_Coin.class, AnnihilationGear.class, RandomBox.class,
-                TomeOfMastery.class, LostBackpack.class, RingKit.class);
+                TomeOfMastery.class, LostBackpack.class, RingKit.class, TrinketCatalyst.class);
 
         //items with no function of their own, only used as fuel for a recipe or a special combination
         INGREDIENTS.addItems(MetalShard.class, Nullshield.class, Gamza.class, Nmould.class,
@@ -499,6 +503,7 @@ public enum Catalog {
         equipmentCatalogs.add(WANDS);
         equipmentCatalogs.add(RINGS);
         equipmentCatalogs.add(ARTIFACTS);
+        equipmentCatalogs.add(TRINKETS);
         equipmentCatalogs.add(MISC_EQUIPMENT);
         equipmentCatalogs.add(SKILLBOOK);
     }

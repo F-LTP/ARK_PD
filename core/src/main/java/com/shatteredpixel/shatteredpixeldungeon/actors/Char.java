@@ -95,6 +95,10 @@ import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportat
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfPsionicBlast;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfSacrifice;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfAggression;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.BlackTulip;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.DamagedCylinder;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.SiracusanWrath;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.ThornRing;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.SP.StaffOfGreyy;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.SP.StaffOfLeaf;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.SP.StaffOfSkyfire;
@@ -341,8 +345,21 @@ public abstract class Char extends Actor {
 	}
 	
 	public boolean attack( Char enemy ) {
+		SiracusanWrath.rollSurprise(this);
+		try {
+			return performAttack(enemy);
+		} finally {
+			SiracusanWrath.surpriseActive = false;
+		}
+	}
+
+	private boolean performAttack( Char enemy ) {
 
 		if (enemy == null) return false;
+
+		if (this == Dungeon.hero && DamagedCylinder.appliesToHeroAttack(Dungeon.hero) && DamagedCylinder.misfire(this)) {
+			return false;
+		}
 		
 		boolean visibleFight = Dungeon.level.heroFOV[pos] || Dungeon.level.heroFOV[enemy.pos];
 
@@ -405,6 +422,7 @@ public abstract class Char extends Actor {
 			} else {
 				dmg = damageRoll();
 			}
+			dmg = Math.round(dmg * SiracusanWrath.damageMultiplier(this));
             if (this == Dungeon.hero && enemy.buff(Blindness.class) != null && Dungeon.hero.hasTalent(Talent.FLASH_SPEAR)) {
                 trueDmg += (int) (dmg * (Dungeon.hero.pointsInTalent(Talent.FLASH_SPEAR) * 0.1f));
             }
@@ -544,6 +562,7 @@ public abstract class Char extends Actor {
 		}
 
 		float acuRoll = Random.Float( acuStat );
+		acuRoll *= BlackTulip.accuracyFactor(attacker);
 		if (attacker.buff(Bless.class) != null) acuRoll *= 1.25f;
 		if (attacker.buff(  Hex.class) != null) acuRoll *= 0.8f;
 		if (Dungeon.hero.hasTalent(Talent.RESTRICTION))  {
@@ -558,6 +577,7 @@ public abstract class Char extends Actor {
 
 		
 		float defRoll = Random.Float( defStat );
+		defRoll *= BlackTulip.evasionFactor(defender);
 		if (defender.buff(Bless.class) != null) defRoll *= 1.25f;
 		if (defender.buff(ExecutMode.class) != null) defRoll *= 1.3f;
 		if (defender instanceof Hero && Dungeon.hero.belongings.weapon() instanceof AssassinsBlade && Dungeon.hero.belongings.armor instanceof LeatherArmor) defRoll *= 1.1f;
@@ -640,6 +660,15 @@ public abstract class Char extends Actor {
 		}
 		needsShieldUpdate = false;
 		return cachedShield;
+	}
+
+	//capped at HT; hero heals feed ThornRing (natural regen sets HP directly and skips this). Returns HP restored
+	public int heal( int amount ){
+		if (amount <= 0) return 0;
+		int restored = Math.max(0, Math.min(amount, HT - HP));
+		HP += restored;
+		if (this == Dungeon.hero) ThornRing.onHeal(this, restored, amount - restored);
+		return restored;
 	}
 	
 	public void damage( int dmg, Object src ) {

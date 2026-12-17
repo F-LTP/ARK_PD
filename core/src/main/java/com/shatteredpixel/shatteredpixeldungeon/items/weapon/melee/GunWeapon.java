@@ -27,6 +27,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TimekeepersHourg
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfAccuracy;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfFuror;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfSharpshooting;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.DamagedCylinder;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Projecting;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
@@ -291,6 +292,10 @@ public class GunWeapon extends MeleeWeapon {
 
                     if (ss.tryToZap(curUser, target)) {
                         curUser.busy();
+                        if (DamagedCylinder.misfire(curUser)) {
+                            ss.postShotCleanup(Dungeon.hero.buff(CloserangeShot.class), false, false);
+                            return;
+                        }
                         ss.fx(shot, new Callback() {
                             public void call() {
                                 ss.onZap(shot);
@@ -436,7 +441,7 @@ public class GunWeapon extends MeleeWeapon {
 
                 if (Dungeon.hero.hasTalent(Talent.SPARKOFLIFE)) {
                     if (1 + Dungeon.hero.pointsInTalent(Talent.SPARKOFLIFE) > Random.Int(33)) {
-                        Dungeon.hero.HP = Math.min(Dungeon.hero.HP + Dungeon.hero.HT / 20, Dungeon.hero.HT);
+                        Dungeon.hero.heal(Dungeon.hero.HT / 20);
                     }
                 }
 

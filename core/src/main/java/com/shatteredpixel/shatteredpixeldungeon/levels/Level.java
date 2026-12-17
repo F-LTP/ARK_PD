@@ -69,6 +69,8 @@ import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfStrength;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfEnchantment;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfIntuition;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.GaulMantle;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.TrinketCatalyst;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.SP.StaffOfMayer;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfRegrowth;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfWarding;
@@ -237,6 +239,10 @@ public abstract class Level implements Bundlable {
 					addItemToSpawn(new ScrollOfUpgrade());
 					Dungeon.LimitedDrops.UPGRADE_SCROLLS.count++;
 				}
+				if (Dungeon.trinketCataNeeded()) {
+					Dungeon.LimitedDrops.TRINKET_CATA.drop();
+					addItemToSpawn(new TrinketCatalyst());
+				}
 				if (Dungeon.asNeeded()) {
 					addItemToSpawn(new Stylus());
 					Dungeon.LimitedDrops.ARCANE_STYLI.count++;
@@ -279,6 +285,11 @@ public abstract class Level implements Bundlable {
 							break;
 						case 6:
 							feeling = Feeling.SECRETS;
+							break;
+						default:
+							if (Random.Float() < GaulMantle.overrideNormalLevelChance()) {
+								feeling = GaulMantle.getNextFeeling();
+							}
 							break;
 					}
 				}
@@ -605,7 +616,7 @@ public abstract class Level implements Bundlable {
 				int HealHP = Dungeon.hero.HT;
 				HealHP *= Dungeon.hero.pointsInTalent(Talent.GRAND_ORDER) * 0.2f;
 
-				Dungeon.hero.HP = Math.min(Dungeon.hero.HT, Dungeon.hero.HP + HealHP);
+				Dungeon.hero.heal(HealHP);
 				Dungeon.hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 8);
 				Dungeon.hero.sprite.showStatus(CharSprite.POSITIVE, "+%dHP", HealHP);
 
@@ -766,6 +777,14 @@ public abstract class Level implements Bundlable {
 			return null;
 
 		if (match == null){
+			//a trinket catalyst is always the first prize
+			for (Item item : itemsToSpawn) {
+				if (item instanceof TrinketCatalyst) {
+					itemsToSpawn.remove(item);
+					return item;
+				}
+			}
+
 			Item item = Random.element(itemsToSpawn);
 			itemsToSpawn.remove(item);
 			return item;

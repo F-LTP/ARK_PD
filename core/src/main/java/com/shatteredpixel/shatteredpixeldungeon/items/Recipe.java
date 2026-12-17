@@ -76,6 +76,8 @@ import com.shatteredpixel.shatteredpixeldungeon.items.spells.Recycle;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.SaltBlast;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.WeaponTransform;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.WildEnergy;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.Trinket;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.TrinketCatalyst;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.KollamSword;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.NormalMagazine;
@@ -192,6 +194,8 @@ public abstract class Recipe {
             new Scroll.ScrollToStone(),
             new StewedMeat.oneMeat(),
             new SmokeEgg.Recipe(),
+            new TrinketCatalyst.Recipe(),
+            new Trinket.UpgradeTrinket(),
             new Alchemize.Recipe()//also in the 2-slot list: catalyst + anything shows it as an extra arrow
     };
 
