@@ -33,66 +33,45 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 
 public class PhaseShift extends TargetedSpell {
-	
+
 	{
 		image = ItemSpriteSheet.PHASE_SHIFT;
 	}
-	
+
 	@Override
 	protected void affectTarget(Ballistica bolt, Hero hero) {
 		final Char ch = Actor.findChar(bolt.collisionPos);
-		
+
 		if (ch == hero){
 			ScrollOfTeleportation.teleportHero(curUser);
 		} else if (ch != null) {
-			int count = 20;
-			int pos;
-			do {
-				pos = Dungeon.level.randomRespawnCell( hero );
-				if (count-- <= 0) {
-					break;
-				}
-			} while (pos == -1 || Dungeon.level.secret[pos]);
-			
-			if (pos == -1 || Dungeon.bossLevel()) {
-				
-				GLog.w( Messages.get(ScrollOfTeleportation.class, "no_tele") );
-				
-			} else if (ch.properties().contains(Char.Property.IMMOVABLE)) {
-				
+			if (ch.properties().contains(Char.Property.IMMOVABLE)) {
 				GLog.w( Messages.get(this, "tele_fail") );
-				
-			} else  {
-				
-				ch.pos = pos;
-				if (ch instanceof Mob && ((Mob) ch).state == ((Mob) ch).HUNTING){
-					((Mob) ch).state = ((Mob) ch).WANDERING;
-				}
-				ch.sprite.place(ch.pos);
-				ch.sprite.visible = Dungeon.level.heroFOV[pos];
-				
+			} else if (ScrollOfTeleportation.teleportChar(ch)
+					&& ch instanceof Mob && ((Mob) ch).state == ((Mob) ch).HUNTING){
+				((Mob) ch).state = ((Mob) ch).WANDERING;
 			}
 		}
 	}
-	
+
 	@Override
 	public int value() {
 		//prices of ingredients, divided by output quantity
 		return Math.round(quantity * ((30 + 40) / 8f));
 	}
-	
+
 	public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe.SimpleRecipe {
-		
+
 		{
 			inputs =  new Class[]{ScrollOfTeleportation.class, ArcaneCatalyst.class};
 			inQuantity = new int[]{1, 1};
-			
+
 			cost = 6;
-			
+
 			output = PhaseShift.class;
 			outQuantity = 8;
 		}
-		
+
 	}
-	
+
 }

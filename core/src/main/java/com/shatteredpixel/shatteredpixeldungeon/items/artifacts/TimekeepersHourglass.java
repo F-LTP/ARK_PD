@@ -46,7 +46,6 @@ import com.watabou.noosa.particles.Emitter;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 
-import java.sql.Timestamp;
 import java.util.ArrayList;
 
 public class TimekeepersHourglass extends Artifact {
@@ -112,6 +111,7 @@ public class TimekeepersHourglass extends Artifact {
 									GLog.i( Messages.get(TimekeepersHourglass.class, "onfreeze") );
 									GameScene.flash(0x80FFFFFF);
 									Sample.INSTANCE.play(Assets.Sounds.TIMESTOP);
+
 									activeBuff = new timeFreeze();
 									Talent.onArtifactUsed(Dungeon.hero);
 									activeBuff.attachTo(Dungeon.hero);
@@ -147,7 +147,7 @@ public class TimekeepersHourglass extends Artifact {
 	protected ArtifactBuff passiveBuff() {
 		return new hourglassRecharge();
 	}
-	
+
 	@Override
 	public void charge(Hero target, float amount) {
 		if (charge < chargeCap){
@@ -248,10 +248,19 @@ public class TimekeepersHourglass extends Artifact {
 	}
 
 	public class timeStasis extends ArtifactBuff {
-		
+
 		{
 			type = buffType.POSITIVE;
-            actPriority = BUFF_PRIO-3; //acts after all other buffs, so they are prevented
+			actPriority = BUFF_PRIO-3; //acts after all other buffs, so they are prevented
+		}
+
+		//set when loaded from a save: charge, time and hunger were already applied
+		private boolean restored = false;
+
+		@Override
+		public void restoreFromBundle(Bundle bundle) {
+			super.restoreFromBundle(bundle);
+			restored = true;
 		}
 
 		@Override
@@ -259,28 +268,31 @@ public class TimekeepersHourglass extends Artifact {
 
 			if (super.attachTo(target)) {
 
-                Invisibility.dispel();
+				if (!restored) {
+					Invisibility.dispel();
 
-				int usedCharge = Math.min(charge, 2);
-				spend(5*usedCharge);
+					int usedCharge = Math.min(charge, 2);
+					spend(5 * usedCharge);
 
-				//shouldn't punish the player for going into stasis frequently
-				Hunger hunger = Buff.affect(target, Hunger.class);
-				if (hunger != null && !hunger.isStarving()) {
-                    hunger.satisfy(5 * usedCharge);
-                }
+					//shouldn't punish the player for going into stasis frequently
+					Hunger hunger = Buff.affect(target, Hunger.class);
+					if (hunger != null && !hunger.isStarving()) {
+						hunger.satisfy(5 * usedCharge);
+					}
 
-				charge -= usedCharge;
+					charge -= usedCharge;
+				}
+				restored = false;
 
 				target.invisible++;
-                target.paralysed++;
-                target.next();
+				target.paralysed++;
+				target.next();
 
 				updateQuickslot();
 
-                if (Dungeon.hero != null) {
-                    Dungeon.observe();
-                }
+				if (Dungeon.hero != null) {
+					Dungeon.observe();
+				}
 
 				return true;
 			} else {
@@ -296,8 +308,8 @@ public class TimekeepersHourglass extends Artifact {
 
 		@Override
 		public void detach() {
-            if (target.invisible > 0) target.invisible--;
-            if (target.paralysed > 0) target.paralysed--;
+			if (target.invisible > 0) target.invisible--;
+			if (target.paralysed > 0) target.paralysed--;
 			super.detach();
 			activeBuff = null;
 			Dungeon.observe();
@@ -305,16 +317,13 @@ public class TimekeepersHourglass extends Artifact {
 
 		@Override
 		public void fx(boolean on) {
-            if (on) target.sprite.add( CharSprite.State.PARALYSED );
-            else {
-                if (target.paralysed == 0) target.sprite.remove( CharSprite.State.PARALYSED );
-                if (target.invisible == 0) target.sprite.remove( CharSprite.State.INVISIBLE );
-            }
-        }
+			if (on) target.sprite.add( CharSprite.State.INVISIBLE );
+			else if (target.invisible == 0) target.sprite.remove( CharSprite.State.INVISIBLE );
+		}
 	}
 
 	public class timeFreeze extends ArtifactBuff {
-		
+
 		{
 			type = buffType.POSITIVE;
 		}
@@ -410,11 +419,11 @@ public class TimekeepersHourglass extends Artifact {
 		}
 
 		@Override
-		public boolean doPickUp( Hero hero ) {
+		public boolean doPickUp(Hero hero, int pos) {
 			TimekeepersHourglass hourglass = hero.belongings.getItem( TimekeepersHourglass.class );
 			if (hourglass != null && !hourglass.cursed) {
 				hourglass.upgrade();
-                Catalog.countUses(hourglass.getClass(), 2);
+				Catalog.countUses(hourglass.getClass(), 2);
 				Sample.INSTANCE.play( Assets.Sounds.DEWDROP );
 				if (hourglass.level() == hourglass.levelCap)
 					GLog.p( Messages.get(this, "maxlevel") );

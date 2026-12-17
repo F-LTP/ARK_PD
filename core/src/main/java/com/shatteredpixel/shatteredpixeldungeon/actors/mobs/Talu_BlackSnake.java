@@ -447,7 +447,7 @@ public class Talu_BlackSnake extends Mob {
         InvincibilityCooldown = bundle.getInt(SKILL4CD);
         InvincibilityTime = bundle.getInt(SKILL4TIME);
         drup = bundle.getInt(DRUPTIME);
-        fx = phase > 3;
+        fx = false;
         if (phase>0) BossHealthBar.assignBoss(this);
 
     }

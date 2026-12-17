@@ -84,10 +84,12 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	protected float shadowHeight    = 0.25f;
 	protected float shadowOffset    = 0.25f;
 
+	//stays visible when out of the hero's view (stealthy mimics)
+	public boolean visibleOutOfFOV = false;
+
 	public enum State {
 		BURNING, LEVITATING, INVISIBLE, PARALYSED, FROZEN, ILLUMINATED, CHILLED, DARKENED, MARKED, HEALING, SHIELDED, HEARTS, AURA, TALU_BOSS, HIKARI, RING
 	}
-	private int stunStates = 0;
 
 	protected Animation idle;
 	protected Animation run;
@@ -392,9 +394,13 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 			paused = true;
 		} else {
 			synchronized (State.class) {
+				if (state == State.SHIELDED) {
+					plainShield = true;
+					if (tintShield) return; //keep the tinted halo
+					shieldColor = DEFAULT_SHIELD_COLOR;
+				}
 				stateRemovals.remove(state);
 				stateAdditions.add(state);
-				if (state == State.SHIELDED) shieldColor = DEFAULT_SHIELD_COLOR;
 			}
 		}
 	}
@@ -404,28 +410,37 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 
 	//Aura needs color and ray count data too
 	public void aura( int color, int nRays ){
-		add(State.AURA);
-		auraColor = color;
-		auraRays = nRays;
+		//data first, so the render thread never builds a 0-ray aura
+		synchronized (State.class) {
+			auraColor = color;
+			auraRays = nRays;
+			add(State.AURA);
+		}
 	}
 
 	private int ringColor = 0;
 
 	public void ring( int color ){
 		synchronized (State.class) {
-			add(State.RING);
 			ringColor = color;
+			add(State.RING);
 		}
 	}
 
 	private static final int DEFAULT_SHIELD_COLOR = 0xBBAACC;
 	private int shieldColor = DEFAULT_SHIELD_COLOR;
 
+	//plain = Barrier etc., tint = boss shields; they share one halo, the tint wins
+	private boolean plainShield = false;
+	private boolean tintShield = false;
+
 	//tinted variant of SHIELDED, shares its halo
 	public void shieldHalo( int color ){
 		synchronized (State.class) {
-			add(State.SHIELDED);
+			tintShield = true;
 			shieldColor = color;
+			stateRemovals.remove(State.SHIELDED);
+			stateAdditions.add(State.SHIELDED);
 		}
 	}
 
@@ -539,6 +554,10 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 			paused = false;
 		} else {
 			synchronized (State.class) {
+				if (state == State.SHIELDED) {
+					plainShield = false;
+					if (tintShield) return; //the tinted halo stays
+				}
 				stateAdditions.remove(state);
 				stateRemovals.add(state);
 			}
@@ -554,7 +573,18 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	}
 
 	public void clearShieldHalo(){
-		remove(State.SHIELDED);
+		synchronized (State.class) {
+			tintShield = false;
+			if (plainShield) {
+				//back to the plain halo
+				shieldColor = DEFAULT_SHIELD_COLOR;
+				stateRemovals.remove(State.SHIELDED);
+				stateAdditions.add(State.SHIELDED);
+			} else {
+				stateAdditions.remove(State.SHIELDED);
+				stateRemovals.add(State.SHIELDED);
+			}
+		}
 	}
 
 	protected synchronized void processStateRemoval( State state ) {
@@ -651,7 +681,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 				}
 				break;
 			case RING:
-				if (ring != null) {
+				if (ring != null){
 					ring.killAndErase();
 					ring = null;
 				}

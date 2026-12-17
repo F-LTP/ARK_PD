@@ -11,6 +11,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.painters.Painter;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.Tilemap;
+import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
@@ -90,7 +91,7 @@ public class NewRhodesLevel1 extends Level {
         Painter.fill(this, 1, 18, 3, 1, Terrain.AVOID);
         Painter.fill(this, 14, 18, 4, 1, Terrain.AVOID);
 
-        // 右边缘地板（图像上的地板）
+        // 오른쪽 가장자리 바닥 (이미지상 바닥)
         Painter.fill(this, 17, 14, 1, 4, Terrain.EMPTY);
 
 
@@ -107,8 +108,9 @@ public class NewRhodesLevel1 extends Level {
         map[614] = Terrain.WALL;
         map[615] = Terrain.WALL;
 
-        entrance = 405;
-        exit = 189;
+        //centres of the entrance (9,23) and exit (9,10) stairs; the old 405/189 assumed width 18
+        entrance = 23 * width() + 9;
+        exit = 10 * width() + 9;
 
         feeling = Feeling.NONE;
 
@@ -117,6 +119,14 @@ public class NewRhodesLevel1 extends Level {
         customTiles.add(vis);
 
         return true;
+    }
+
+    @Override
+    public void restoreFromBundle(Bundle bundle) {
+        super.restoreFromBundle(bundle);
+        //pre-0.5.5 saves stored the old chasm cells
+        entrance = 23 * width() + 9;
+        exit = 10 * width() + 9;
     }
 
     @Override
