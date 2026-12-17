@@ -370,9 +370,9 @@ abstract public class Weapon extends KindOfWeapon {
 	}
 
 	@Override
-	public boolean doPickUp(Hero hero) {
+	public boolean doPickUp(Hero hero, int pos) {
 		if (hero.hasTalent(Talent.POLICE_SENSE)) if(hero.pointsInTalent(Talent.POLICE_SENSE)==2) this.cursedKnown=true;//change from budding
-		return super.doPickUp(hero);
+		return super.doPickUp(hero, pos);
 	}
 
 	@Override

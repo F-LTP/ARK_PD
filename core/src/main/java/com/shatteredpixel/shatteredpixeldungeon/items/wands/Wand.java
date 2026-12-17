@@ -200,7 +200,6 @@ public abstract class Wand extends Item {
 		if (Dungeon.hero.hasTalent(Talent.ARCANE_SNIPE)) {
 			int dur = 5*Dungeon.hero.pointsInTalent(Talent.ARCANE_SNIPE);
 			Buff.append(Dungeon.hero, TalismanOfForesight.CharAwareness.class, dur).charID = target.id();
-			Camouflage.dispelCamouflage(target);
 		}
 
 		if (target != Dungeon.hero &&
@@ -222,10 +221,11 @@ public abstract class Wand extends Item {
 			charger = null;
 		}
 	}
-	
-	public void level( int value) {
+
+	public Item level( int value) {
 		super.level( value );
 		updateLevel();
+		return this;
 	}
 	
 	@Override

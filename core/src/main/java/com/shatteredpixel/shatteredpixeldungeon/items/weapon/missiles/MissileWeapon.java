@@ -276,7 +276,7 @@ abstract public class MissileWeapon extends Weapon {
 	}
 	
 	@Override
-	public float castDelay(Char user, int dst) {
+	public float castDelay(Char user, int cell) {
 		return speedFactor( user );
 	}
 	
@@ -407,9 +407,9 @@ abstract public class MissileWeapon extends Weapon {
 	}
 	
 	@Override
-	public boolean doPickUp(Hero hero) {
+	public boolean doPickUp(Hero hero, int pos) {
 		parent = null;
-		return super.doPickUp(hero);
+		return super.doPickUp(hero, pos);
 	}
 	
 	@Override

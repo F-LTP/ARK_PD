@@ -109,7 +109,7 @@ public class WaterOfTransmutation extends WellWater {
 		} else {
 			Wand n;
 			do {
-				n = (Wand)Generator.random(Category.WAND);
+				n = (Wand)Generator.randomUsingDefaults(Category.WAND);
 			} while (Challenges.isItemBlocked(n) || n.getClass() == wandClass);
 			n.level(0);
 			n.identify();
@@ -130,9 +130,7 @@ public class WaterOfTransmutation extends WellWater {
 		}
 
 		do {
-			int i = Random.chances(DropTable.mask(c, c.probs));
-			if (i == -1) i = Random.chances(c.probs); //backstop: degrade to vanilla rather than crash
-			n = (MeleeWeapon)Reflection.newInstance(c.classes[i]);
+			n = (MeleeWeapon)Reflection.newInstance(Generator.randomClassUsingDefaults(c));
 		} while (Challenges.isItemBlocked(n) || n.getClass() == w.getClass());
 
 		int level = w.level();
@@ -157,7 +155,7 @@ public class WaterOfTransmutation extends WellWater {
 	private Ring changeRing( Ring r ) {
 		Ring n;
 		do {
-			n = (Ring)Generator.random( Generator.Category.RING );
+			n = (Ring)Generator.randomUsingDefaults( Generator.Category.RING );
 		} while (Challenges.isItemBlocked(n) || n.getClass() == r.getClass());
 		
 		n.level(0);
@@ -197,7 +195,7 @@ public class WaterOfTransmutation extends WellWater {
 		
 		Wand n;
 		do {
-			n = (Wand)Generator.random( Generator.Category.WAND );
+			n = (Wand)Generator.randomUsingDefaults( Generator.Category.WAND );
 		} while ( Challenges.isItemBlocked(n) || n.getClass() == w.getClass());
 		
 		n.level( 0 );

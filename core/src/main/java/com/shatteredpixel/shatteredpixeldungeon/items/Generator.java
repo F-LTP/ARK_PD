@@ -107,6 +107,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TimekeepersHourg
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.UnstableSpellbook;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.WoundsofWar;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag;
+import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Food;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Pasty;
@@ -128,9 +129,11 @@ import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfPurity;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfStrength;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfToxicGas;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.BlizzardBrew;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.Brew;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.CausticBrew;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.InfernalBrew;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.ShockingBrew;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.Elixir;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfAquaticRejuvenation;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfArcaneArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfDragonsBlood;
@@ -200,6 +203,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfPol
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfPrismaticImage;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfPsionicBlast;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfSacrifice;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.Spell;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.Runestone;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfAdvanceguard;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfAffection;
@@ -360,53 +364,55 @@ import com.watabou.utils.GameMath;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 
 public class Generator {
 
     public enum Category {
-        WEAPON(4, MeleeWeapon.class),
-        WEP_T1(0, MeleeWeapon.class),
-        WEP_T2(0, MeleeWeapon.class),
-        WEP_T3(0, MeleeWeapon.class),
-        WEP_T4(0, MeleeWeapon.class),
-        WEP_T5(0, MeleeWeapon.class),
+        WEAPON(2, 2, MeleeWeapon.class),
+        WEP_T1(0, 0, MeleeWeapon.class),
+        WEP_T2(0, 0, MeleeWeapon.class),
+        WEP_T3(0, 0, MeleeWeapon.class),
+        WEP_T4(0, 0, MeleeWeapon.class),
+        WEP_T5(0, 0, MeleeWeapon.class),
 
-        ARMOR(3, Armor.class),
+        ARMOR(2, 1, Armor.class),
 
-        MISSILE(3, MissileWeapon.class),
-        MIS_T1(0, MissileWeapon.class),
-        MIS_T2(0, MissileWeapon.class),
-        MIS_T3(0, MissileWeapon.class),
-        MIS_T4(0, MissileWeapon.class),
-        MIS_T5(0, MissileWeapon.class),
+        MISSILE(1, 2, MissileWeapon.class),
+        MIS_T1(0, 0, MissileWeapon.class),
+        MIS_T2(0, 0, MissileWeapon.class),
+        MIS_T3(0, 0, MissileWeapon.class),
+        MIS_T4(0, 0, MissileWeapon.class),
+        MIS_T5(0, 0, MissileWeapon.class),
 
-        WAND(2, Wand.class),
-        RING(1, Ring.class),
-        ARTIFACT(1, Artifact.class),
+        WAND(1, 1, Wand.class),
+        RING(1, 0, Ring.class),
+        ARTIFACT(0, 1, Artifact.class),
 
-        FOOD(0, Food.class),
+        FOOD(0, 0, Food.class),
 
-        POTION(16, Potion.class),
-        SEED(2, Plant.Seed.class),
+        POTION(8, 8, Potion.class),
+        SEED(1, 1, Plant.Seed.class),
 
-        SCROLL(16, Scroll.class),
-        STONE(2, Runestone.class),
+        SCROLL(8, 8, Scroll.class),
+        STONE(1, 1, Runestone.class),
 
-        GOLD(20, Gold.class),
-        SKL_T1(0, SkillBook.class),
-        SKL_T2(0, SkillBook.class),
-        SKL_T3(0, SkillBook.class),
-        SKL_RND(0, SkillBook.class),
+        GOLD(10, 10, Gold.class),
+        SKL_T1(0, 0, SkillBook.class),
+        SKL_T2(0, 0, SkillBook.class),
+        SKL_T3(0, 0, SkillBook.class),
+        SKL_RND(0, 0, SkillBook.class),
 
-        ACCESSORIES(0, Accessories.class),
+        ACCESSORIES(0, 0, Accessories.class),
 
-        N_INGREDINETS(0,Ingredients.class),
+        N_INGREDINETS(0, 0, Ingredients.class),
 
-        EXOTIC_SCROLL(0,ExoticScroll .class),
-        EXOTIC_POTION(0,ExoticPotion .class),
-        ELIXIR_BREW(0, Potion.class);
+        EXOTIC_SCROLL(0, 0, ExoticScroll.class),
+        EXOTIC_POTION(0, 0, ExoticPotion.class),
+        ELIXIR_BREW(0, 0, Potion.class);
 
         public Class<?>[] classes;
 
@@ -416,24 +422,58 @@ public class Generator {
         //Artifacts in particular don't reset, no duplicates!
         public float[] probs;
         public float[] defaultProbs = null;
+
+        //some item types have two decks and swap between them
+        // this enforces more consistency while still allowing for better precision
+        public float[] defaultProbs2 = null;
+        public boolean using2ndProbs = false;
+        //but in such cases we still need a reference to the full deck in case of non-deck generation
+        public float[] defaultProbsTotal = null;
+
+        //These variables are used as a part of the deck system, to ensure that drops are consistent
+        // regardless of when they occur (either as part of seeded levelgen, or random item drops)
         public Long seed = null;
         public int dropped = 0;
-        public float prob;
+
+        //game has two decks of 35 items for overall category probs
+        //one deck has a ring and extra armor, the other has an artifact and extra thrown weapon
+        public float firstProb;
+        public float secondProb;
         public Class<? extends Item> superClass;
 
-        private Category(float prob, Class<? extends Item> superClass) {
-            this.prob = prob;
+        private Category(float firstProb, float secondProb, Class<? extends Item> superClass) {
+            this.firstProb = firstProb;
+            this.secondProb = secondProb;
             this.superClass = superClass;
         }
 
+        //some generator categories can have ordering within that category as well
+        // note that sub category ordering doesn't need to always include items that belong
+        // to that categories superclass, e.g. bombs are ordered within thrown weapons
+        private static HashMap<Class, ArrayList<Class>> subOrderings = new HashMap<>();
+        static {
+            subOrderings.put(MissileWeapon.class, new ArrayList<>(Arrays.asList(MissileWeapon.class, Bomb.class)));
+            subOrderings.put(Potion.class, new ArrayList<>(Arrays.asList(DewVial.class, Potion.class, ExoticPotion.class, Brew.class, Elixir.class)));
+            subOrderings.put(Scroll.class, new ArrayList<>(Arrays.asList(Scroll.class, ExoticScroll.class, Spell.class)));
+        }
+
+        //first matching category wins (mod categories after GOLD reuse earlier superclasses), last matching sub-order within it
         public static int order(Item item) {
             for (int i = 0; i < values().length; i++) {
-                if (values()[i].superClass.isInstance(item)) {
-                    return i;
+                ArrayList<Class> subOrdering = subOrderings.get(values()[i].superClass);
+                if (subOrdering != null) {
+                    int subResult = -1;
+                    for (int j = 0; j < subOrdering.size(); j++) {
+                        if (subOrdering.get(j).isInstance(item)) subResult = j;
+                    }
+                    if (subResult != -1) return i * 100 + subResult;
+                } else if (values()[i].superClass.isInstance(item)) {
+                    return i * 100;
                 }
             }
 
-            return item instanceof Bag ? Integer.MAX_VALUE : Integer.MAX_VALUE - 1;
+            //items without a category-defined order are sorted based on the spritesheet; bags stay last
+            return item instanceof Bag ? Integer.MAX_VALUE - 1000 : Short.MAX_VALUE + item.image();
         }
 
         static {
@@ -454,7 +494,8 @@ public class Generator {
                     PotionOfParalyticGas.class,
                     PotionOfPurity.class,
                     PotionOfExperience.class};
-            POTION.defaultProbs = new float[]{0, 6, 4, 3, 3, 3, 2, 2, 2, 2, 2, 1};
+            POTION.defaultProbs  = new float[]{0, 3, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1};
+            POTION.defaultProbs2 = new float[]{0, 3, 2, 2, 1, 2, 1, 1, 1, 1, 1, 0};
             POTION.probs = POTION.defaultProbs.clone();
 
             SEED.classes = new Class<?>[]{
@@ -488,7 +529,8 @@ public class Generator {
                     ScrollOfTransmutation.class,
                     ScrollOfWarp.class
             };
-            SCROLL.defaultProbs = new float[]{0, 6, 4, 3, 3, 3, 2, 2, 2, 2, 2, 1, 0};
+            SCROLL.defaultProbs  = new float[]{0, 3, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 0};
+            SCROLL.defaultProbs2 = new float[]{0, 3, 2, 2, 1, 2, 1, 1, 1, 1, 1, 0, 0};
             SCROLL.probs = SCROLL.defaultProbs.clone();
 
             STONE.classes = new Class<?>[]{
@@ -529,7 +571,8 @@ public class Generator {
                     WandOfHallucination.class,
                     Wrench.class
             };
-            WAND.probs = new float[]{3, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2, 3, 2, 3, 0};
+            WAND.defaultProbs = new float[]{3, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2, 3, 2, 3};
+            WAND.probs = WAND.defaultProbs.clone();
 
             //see generator.randomWeapon
             WEAPON.classes = new Class<?>[]{};
@@ -545,7 +588,8 @@ public class Generator {
                     ChenSword.class,
                     RhodesSword.class
             };
-            WEP_T1.probs = new float[]{1, 1, 1, 0, 1, 1, 0, 0};
+            WEP_T1.defaultProbs = new float[]{1, 1, 1, 0, 1, 1, 0, 0};
+            WEP_T1.probs = WEP_T1.defaultProbs.clone();
 
             WEP_T2.classes = new Class<?>[]{
                     Shortsword.class,
@@ -561,7 +605,8 @@ public class Generator {
                     Enfild.class,
                     Firmament.class
             };
-            WEP_T2.probs = new float[]{4, 5, 4, 4, 4, 5, 3, 4, 3, 0, 0};
+            WEP_T2.defaultProbs = new float[]{4, 5, 4, 4, 4, 5, 3, 4, 3, 0, 0};
+            WEP_T2.probs = WEP_T2.defaultProbs.clone();
 
             WEP_T3.classes = new Class<?>[]{
                     Sword.class,
@@ -577,7 +622,8 @@ public class Generator {
                     Enfild2.class,
                     Gamzashield.class
             };
-            WEP_T3.probs = new float[]{5, 5, 5, 4, 4, 4, 4, 4, 3, 3, 0, 0};
+            WEP_T3.defaultProbs = new float[]{5, 5, 5, 4, 4, 4, 4, 4, 3, 3, 0, 0};
+            WEP_T3.probs = WEP_T3.defaultProbs.clone();
 
             WEP_T4.classes = new Class<?>[]{
                     Longsword.class,
@@ -605,7 +651,8 @@ public class Generator {
                     GoldDogSword.class,
                     SanktaBet.class
             };
-            WEP_T4.probs = new float[]{4, 5, 4, 4, 3, 4, 4, 4, 3, 3, 2, 4, 2, 3, 4, 4, 4, 3, 3, 0, 0, 0, 0};
+            WEP_T4.defaultProbs = new float[]{4, 5, 4, 4, 3, 4, 4, 4, 3, 3, 2, 4, 2, 3, 4, 4, 4, 3, 3, 0, 0, 0, 0};
+            WEP_T4.probs = WEP_T4.defaultProbs.clone();
 
             WEP_T5.classes = new Class<?>[]{
                     Greatsword.class,
@@ -634,9 +681,8 @@ public class Generator {
                     PatriotSpear.class,
                     SakuraSword.class
             };
-
-            WEP_T5.probs = new float[]{4, 3, 3, 4, 4, 4, 4, 3, 3, 4, 4, 4, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0};
-
+            WEP_T5.defaultProbs = new float[]{4, 3, 3, 4, 4, 4, 4, 3, 3, 4, 4, 4, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0};
+            WEP_T5.probs = WEP_T5.defaultProbs.clone();
 
             //see Generator.randomArmor
             ARMOR.classes = new Class<?>[]{
@@ -658,14 +704,16 @@ public class Generator {
                     PurgatoryKnife.class, //crafted-only, never randomly rolled
                     ThrowingKnife.class   //crafted-only, never randomly rolled
             };
-            MIS_T1.probs = new float[]{6, 5, 0, 0, 0};
+            MIS_T1.defaultProbs = new float[]{6, 5, 0, 0, 0};
+            MIS_T1.probs = MIS_T1.defaultProbs.clone();
 
             MIS_T2.classes = new Class<?>[]{
                     FishingSpear.class,
                     ThrowingClub.class,
                     Shuriken.class
             };
-            MIS_T2.probs = new float[]{6, 5, 4};
+            MIS_T2.defaultProbs = new float[]{6, 5, 4};
+            MIS_T2.probs = MIS_T2.defaultProbs.clone();
 
             MIS_T3.classes = new Class<?>[]{
                     ThrowingSpear.class,
@@ -675,7 +723,8 @@ public class Generator {
                     Ragesawblade.class,   //crafted-only, never randomly rolled
                     Thunderbolt.class     //crafted-only, never randomly rolled
             };
-            MIS_T3.probs = new float[]{6, 5, 4, 0, 0, 0};
+            MIS_T3.defaultProbs = new float[]{6, 5, 4, 0, 0, 0};
+            MIS_T3.probs = MIS_T3.defaultProbs.clone();
 
             MIS_T4.classes = new Class<?>[]{
                     Javelin.class,
@@ -684,20 +733,23 @@ public class Generator {
                     Kikitchenknife.class, //crafted-only, never randomly rolled
                     UpMagazine.class       //crafted-only, never randomly rolled
             };
-            MIS_T4.probs = new float[]{6, 5, 4, 0, 0};
+            MIS_T4.defaultProbs = new float[]{6, 5, 4, 0, 0};
+            MIS_T4.probs = MIS_T4.defaultProbs.clone();
 
             MIS_T5.classes = new Class<?>[]{
                     Trident.class,
                     ThrowingHammer.class,
                     ForceCube.class
             };
-            MIS_T5.probs = new float[]{6, 5, 4};
+            MIS_T5.defaultProbs = new float[]{6, 5, 4};
+            MIS_T5.probs = MIS_T5.defaultProbs.clone();
 
             FOOD.classes = new Class<?>[]{
                     Food.class,
                     Pasty.class,
                     MysteryMeat.class};
-            FOOD.probs = new float[]{4, 1, 0};
+            FOOD.defaultProbs = new float[]{4, 1, 0};
+            FOOD.probs = FOOD.defaultProbs.clone();
 
             RING.classes = new Class<?>[]{
                     RingOfAccuracy.class,
@@ -718,7 +770,8 @@ public class Generator {
                     RingOfMistress.class,
                     RingOfCommand.class
             };
-            RING.probs = new float[]{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
+            RING.defaultProbs = new float[]{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
+            RING.probs = RING.defaultProbs.clone();
 
             ARTIFACT.classes = new Class<?>[]{
                     CapeOfThorns.class,
@@ -891,6 +944,15 @@ public class Generator {
                     InfernalBrew.class,
                     ShockingBrew.class};
             ELIXIR_BREW.probs = new float[]{1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1};
+
+            for (Category cat : Category.values()) {
+                if (cat.defaultProbs2 != null) {
+                    cat.defaultProbsTotal = new float[cat.defaultProbs.length];
+                    for (int i = 0; i < cat.defaultProbs.length; i++) {
+                        cat.defaultProbsTotal[i] = cat.defaultProbs[i] + cat.defaultProbs2[i];
+                    }
+                }
+            }
         }
     }
 
@@ -902,11 +964,15 @@ public class Generator {
             {0, 0, 0, 20, 80}
     };
 
+    private static boolean usingFirstDeck = false;
+    private static HashMap<Category, Float> defaultCatProbs = new LinkedHashMap<>();
     private static HashMap<Category, Float> categoryProbs = new LinkedHashMap<>();
 
     public static void fullReset() {
+        usingFirstDeck = Random.Int(2) == 0;
         generalReset();
         for (Category cat : Category.values()) {
+            cat.using2ndProbs = cat.defaultProbs2 != null && Random.Int(2) == 0;
             reset(cat);
             if (cat.defaultProbs != null) {
                 cat.seed = Random.Long();
@@ -917,21 +983,50 @@ public class Generator {
 
     public static void generalReset() {
         for (Category cat : Category.values()) {
-            categoryProbs.put(cat, cat.prob);
+            categoryProbs.put(cat, usingFirstDeck ? cat.firstProb : cat.secondProb);
+            defaultCatProbs.put(cat, cat.firstProb + cat.secondProb);
         }
     }
 
     public static void reset(Category cat) {
-        if (cat.defaultProbs != null) cat.probs = cat.defaultProbs.clone();
+        if (cat.defaultProbs != null) {
+            if (cat.defaultProbs2 != null) {
+                cat.using2ndProbs = !cat.using2ndProbs;
+                cat.probs = cat.using2ndProbs ? cat.defaultProbs2.clone() : cat.defaultProbs.clone();
+            } else {
+                cat.probs = cat.defaultProbs.clone();
+            }
+        }
+    }
+
+    //reverts changes to drop chances generates by this item
+    //equivalent of shuffling the card back into the deck, does not preserve order!
+    public static void undoDrop(Item item) {
+        undoDrop(item.getClass());
+    }
+
+    public static void undoDrop(Class cls) {
+        for (Category cat : Category.values()) {
+            if (cls.isAssignableFrom(cat.superClass)) {
+                if (cat.defaultProbs == null) continue;
+                for (int i = 0; i < cat.classes.length; i++) {
+                    if (cls == cat.classes[i]) {
+                        cat.probs[i]++;
+                    }
+                }
+            }
+        }
     }
 
     public static Item random() {
         Category cat = Random.chances(categoryProbs);
         if (cat == null) {
+            usingFirstDeck = !usingFirstDeck;
             generalReset();
             cat = Random.chances(categoryProbs);
         }
         categoryProbs.put(cat, categoryProbs.get(cat) - 1);
+
         if (cat == Category.SEED) {
             //We specifically use defaults for seeds here because, unlike other item categories
             // their predominant source of drops is grass, not levelgen. This way the majority
@@ -940,6 +1035,10 @@ public class Generator {
         } else {
             return random(cat);
         }
+    }
+
+    public static Item randomUsingDefaults() {
+        return randomUsingDefaults(Random.chances(defaultCatProbs));
     }
 
     public static Item random(Category cat) {
@@ -953,7 +1052,8 @@ public class Generator {
             case ARTIFACT:
                 Item item = randomArtifact();
                 //if we're out of artifacts, return a ring instead.
-                return item != null ? item : random(Category.RING);
+                //do not use decks for that ring, as the # of artifacts genned can vary by gameplay
+                return item != null ? item : randomUsingDefaults(Category.RING);
             default:
                 if (cat.defaultProbs != null && cat.seed != null){
                     Random.pushGenerator(cat.seed);
@@ -968,22 +1068,38 @@ public class Generator {
                 }
                 if (cat.defaultProbs != null) cat.probs[i]--;
 
-                if (cat.defaultProbs != null && cat.seed != null){
+                Class<?> itemCls = cat.classes[i];
+
+                if (cat.defaultProbs != null && cat.seed != null) {
                     Random.popGenerator();
                     cat.dropped++;
                 }
 
-                return ((Item) Reflection.newInstance(cat.classes[i])).random();
+                return ((Item) Reflection.newInstance(itemCls)).random();
         }
     }
 
     //overrides any deck systems and always uses default probs
+    // except for artifacts, which must always use a deck
     public static Item randomUsingDefaults(Category cat) {
-        if (cat.defaultProbs == null || cat == Category.ARTIFACT) {//change from budding,shattered
-            return random(cat); //currently covers weapons/armor/missiles
+        if (cat == Category.WEAPON) {
+            return randomWeapon(true);
+        } else if (cat == Category.MISSILE) {
+            return randomMissile(true);
+        } else if (cat.defaultProbs == null || cat == Category.ARTIFACT) {
+            return random(cat);
         } else {
-            return ((Item) Reflection.newInstance(cat.classes[Random.chances(cat.defaultProbs)])).random();
+            return ((Item) Reflection.newInstance(randomClassUsingDefaults(cat))).random();
         }
+    }
+
+    //default-probs class roll with the DropTable mask, for rerolls that build the item themselves (e.g. same-tier transmutation)
+    public static Class<?> randomClassUsingDefaults(Category cat) {
+        float[] probs = cat.defaultProbsTotal != null ? cat.defaultProbsTotal
+                : cat.defaultProbs != null ? cat.defaultProbs : cat.probs;
+        int i = Random.chances(DropTable.mask(cat, probs));
+        if (i == -1) i = Random.chances(probs); //backstop: degrade to vanilla rather than crash
+        return cat.classes[i];
     }
 
     public static Item random(Class<? extends Item> cl) {
@@ -1016,14 +1132,23 @@ public class Generator {
     }
 
     public static MeleeWeapon randomWeapon(int floorSet) {
+        return randomWeapon(floorSet, false);
+    }
+
+    public static MeleeWeapon randomWeapon(boolean useDefaults) {
+        return randomWeapon(Dungeon.depth / 5, useDefaults);
+    }
+
+    public static MeleeWeapon randomWeapon(int floorSet, boolean useDefaults) {
 
         floorSet = (int) GameMath.gate(0, floorSet, floorSetTierProbs.length - 1);
 
-        Category c = wepTiers[Random.chances(floorSetTierProbs[floorSet])];
-        int i = Random.chances(DropTable.mask(c, c.probs));
-        if (i == -1) i = Random.chances(c.probs); //backstop: degrade to vanilla rather than crash
-        MeleeWeapon w = (MeleeWeapon) Reflection.newInstance(c.classes[i]);
-        w.random();
+        MeleeWeapon w;
+        if (useDefaults) {
+            w = (MeleeWeapon) randomUsingDefaults(wepTiers[Random.chances(floorSetTierProbs[floorSet])]);
+        } else {
+            w = (MeleeWeapon) random(wepTiers[Random.chances(floorSetTierProbs[floorSet])]);
+        }
         return w;
     }
 
@@ -1040,12 +1165,23 @@ public class Generator {
     }
 
     public static MissileWeapon randomMissile(int floorSet) {
+        return randomMissile(floorSet, false);
+    }
+
+    public static MissileWeapon randomMissile(boolean useDefaults) {
+        return randomMissile(Dungeon.depth / 5, useDefaults);
+    }
+
+    public static MissileWeapon randomMissile(int floorSet, boolean useDefaults) {
 
         floorSet = (int) GameMath.gate(0, floorSet, floorSetTierProbs.length - 1);
 
-        Category c = misTiers[Random.chances(floorSetTierProbs[floorSet])];
-        MissileWeapon w = (MissileWeapon) Reflection.newInstance(c.classes[Random.chances(c.probs)]);
-        w.random();
+        MissileWeapon w;
+        if (useDefaults) {
+            w = (MissileWeapon) randomUsingDefaults(misTiers[Random.chances(floorSetTierProbs[floorSet])]);
+        } else {
+            w = (MissileWeapon) random(misTiers[Random.chances(floorSetTierProbs[floorSet])]);
+        }
         return w;
     }
 
@@ -1053,13 +1189,13 @@ public class Generator {
     public static Artifact randomArtifact() {
 
         Category cat = Category.ARTIFACT;
-        if (cat.defaultProbs != null && cat.seed != null){
+        if (cat.defaultProbs != null && cat.seed != null) {
             Random.pushGenerator(cat.seed);
             for (int i = 0; i < cat.dropped; i++) Random.Long();
-        }//change from budding;shattered
+        }
         int i = Random.chances(cat.probs);
 
-        if (cat.defaultProbs != null && cat.seed != null){
+        if (cat.defaultProbs != null && cat.seed != null) {
             Random.popGenerator();
             cat.dropped++;
         }
@@ -1084,12 +1220,16 @@ public class Generator {
         return false;
     }
 
+    private static final String FIRST_DECK = "first_deck";
     private static final String GENERAL_PROBS = "general_probs";
     private static final String CATEGORY_PROBS = "_probs";
+    private static final String CATEGORY_USING_PROBS2 = "_using_probs2";
     private static final String CATEGORY_SEED = "_seed";
     private static final String CATEGORY_DROPPED = "_dropped";
 
     public static void storeInBundle(Bundle bundle) {
+        bundle.put(FIRST_DECK, usingFirstDeck);
+
         Float[] genProbs = categoryProbs.values().toArray(new Float[0]);
         float[] storeProbs = new float[genProbs.length];
         for (int i = 0; i < storeProbs.length; i++) {
@@ -1099,20 +1239,15 @@ public class Generator {
 
         for (Category cat : Category.values()) {
             if (cat.defaultProbs == null) continue;
-            boolean needsStore = false;
-            for (int i = 0; i < cat.probs.length; i++) {
-                if (cat.probs[i] != cat.defaultProbs[i]) {
-                    needsStore = true;
-                    break;
-                }
+            bundle.put(cat.name().toLowerCase() + CATEGORY_PROBS, cat.probs);
+
+            if (cat.defaultProbs2 != null) {
+                bundle.put(cat.name().toLowerCase() + CATEGORY_USING_PROBS2, cat.using2ndProbs);
             }
 
-            if (needsStore) {
-                bundle.put(cat.name().toLowerCase() + CATEGORY_PROBS, cat.probs);
-                if (cat.seed != null) {
-                    bundle.put(cat.name().toLowerCase() + CATEGORY_SEED, cat.seed);
-                    bundle.put(cat.name().toLowerCase() + CATEGORY_DROPPED, cat.dropped);
-                }
+            if (cat.seed != null) {
+                bundle.put(cat.name().toLowerCase() + CATEGORY_SEED, cat.seed);
+                bundle.put(cat.name().toLowerCase() + CATEGORY_DROPPED, cat.dropped);
             }
         }
     }
@@ -1120,6 +1255,9 @@ public class Generator {
     public static void restoreFromBundle(Bundle bundle) {
         fullReset();
 
+        usingFirstDeck = bundle.getBoolean(FIRST_DECK);
+
+        //pre-v780 saves hold one 70-item general deck; it runs out, then the 2x35 decks take over
         if (bundle.contains(GENERAL_PROBS)) {
             float[] probs = bundle.getFloatArray(GENERAL_PROBS);
             if (probs.length == Category.values().length) { //cross-version saves fall back to defaults
@@ -1135,7 +1273,12 @@ public class Generator {
                 if (cat.defaultProbs != null && probs.length == cat.defaultProbs.length) {
                     cat.probs = probs;
                 }
-                if (bundle.contains(cat.name().toLowerCase() + CATEGORY_SEED)){
+                if (bundle.contains(cat.name().toLowerCase() + CATEGORY_USING_PROBS2)) {
+                    cat.using2ndProbs = bundle.getBoolean(cat.name().toLowerCase() + CATEGORY_USING_PROBS2);
+                } else {
+                    cat.using2ndProbs = false;
+                }
+                if (bundle.contains(cat.name().toLowerCase() + CATEGORY_SEED)) {
                     cat.seed = bundle.getLong(cat.name().toLowerCase() + CATEGORY_SEED);
                     cat.dropped = bundle.getInt(cat.name().toLowerCase() + CATEGORY_DROPPED);
                 }

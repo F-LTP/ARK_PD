@@ -37,7 +37,7 @@ public class Certificate extends Item {
     }
 
     @Override
-    public boolean doPickUp(Hero hero) {
+    public final boolean doPickUp(Hero hero, int pos) {
         SPDSettings.addSpecialcoin(this.quantity);
         Catalog.setSeen(getClass());
         GameScene.pickUp( this, hero.pos );
