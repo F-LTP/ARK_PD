@@ -21,6 +21,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
 
+import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.RenderedText;
@@ -227,8 +229,11 @@ public class RenderedTextBlock extends Component {
 				float fullWidth = word.width();
 				int j = i+1;
 
-				//words split only by highlighting stay grouped in layout (upstream skips this for Chinese/Japanese, which the mod lacks)
-				while (j < words.size() && words.get(j) != SPACE && words.get(j) != NEWLINE){
+				//this is so that words split only by highlighting are still grouped in layout
+				//Chinese/Japanese always render every character separately without spaces however
+				//TODO just skip this loop for now
+				while (Messages.lang() != Languages.KOREAN
+						&& j < words.size() && words.get(j) != SPACE && words.get(j) != NEWLINE){
 					fullWidth += words.get(j).width() - 0.5f;
 					j++;
 				}
