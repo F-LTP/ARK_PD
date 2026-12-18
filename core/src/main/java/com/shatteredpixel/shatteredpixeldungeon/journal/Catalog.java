@@ -26,7 +26,6 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.Amulet;
 import com.shatteredpixel.shatteredpixeldungeon.items.Ankh;
 import com.shatteredpixel.shatteredpixeldungeon.items.AnnihilationGear;
-import com.shatteredpixel.shatteredpixeldungeon.items.ArmorKit;
 import com.shatteredpixel.shatteredpixeldungeon.items.ArmorUpKit;
 import com.shatteredpixel.shatteredpixeldungeon.items.Bonk;
 import com.shatteredpixel.shatteredpixeldungeon.items.BrokenSeal;
@@ -115,7 +114,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.food.ingredients.SugarFlow
 import com.shatteredpixel.shatteredpixeldungeon.items.keys.CrystalKey;
 import com.shatteredpixel.shatteredpixeldungeon.items.keys.GoldenKey;
 import com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey;
-import com.shatteredpixel.shatteredpixeldungeon.items.keys.SkeletonKey;
+import com.shatteredpixel.shatteredpixeldungeon.items.keys.WornKey;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.Bottle;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.CeremonialCandle;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.CorpseDust;
@@ -198,62 +197,28 @@ import com.shatteredpixel.shatteredpixeldungeon.items.wands.SP.StaffOfTime;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.SP.StaffOfVigna;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.SP.StaffOfWeedy;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wrench;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookCamouflage;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookChainHook;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookCrimsonCutter;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookExecutionMode;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookFate;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookFierceGlare;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookFoodPrep;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookHikari;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookHotBlade;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookLive;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookPhantomMirror;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookPowerfulStrike;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookShinkageryu;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookSoul;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookSpreadSpores;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookTacticalChanting;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookThoughts;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookWhispers;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.BookWolfSpirit;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.Bookpanorama;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookBenasProtracto;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookChargingPS;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookCoverSmoke;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookDawn;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookDeepHealing;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookDreamland;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookEmergencyDefibrillator;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookFlashShield;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookGenesis;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookJackinthebox;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookLandingStrike;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookMentalBurst;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookNervous;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookNeverBackDown;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookPredators;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookReflow;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookRockfailHammer;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookSpikes;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.BookWolfPack;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK2.Bookancientkin;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK3.BookEveryone;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK3.BookNigetRaid;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK3.BookSBurst;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK3.BookShadowAssault;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK3.BookSharpness;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK3.BookSoaringFeather;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK3.BookSun;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK3.BookTerminationT;
-import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK3.BookTrueSilverSlash;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK3.BookYourWish;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.AlchemicalCatalyst;
-import com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.ExoticPotion;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ExoticScroll;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.watabou.utils.Bundle;
-import com.watabou.utils.DeviceCompat;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -456,7 +421,7 @@ public enum Catalog {
                 Avantgardeform.class, WeaponTransform.class);
 
         MISC_CONSUMABLES.addItems(Gold.class, EnergyCrystal.class, Dewdrop.class,
-                IronKey.class, GoldenKey.class, CrystalKey.class, SkeletonKey.class,
+                IronKey.class, GoldenKey.class, CrystalKey.class, WornKey.class,
                 Stylus.class, Torch.class, Honeypot.class, Ankh.class,
                 DewVial.class, Mushroomslices.class, W0502.class, MerchantsBeacon.class,
                 OriginiumShard.class, Pombbay.class, PortableCover.class, Bonk.class,

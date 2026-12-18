@@ -733,13 +733,27 @@ public class GameScene extends PixelScene {
 			}
 
 			switch (Dungeon.level.feeling) {
-				case CHASM:     GLog.w(Messages.get(this, "chasm"));    break;
-				case WATER:     GLog.w(Messages.get(this, "water"));    break;
-				case GRASS:     GLog.w(Messages.get(this, "grass"));    break;
-				case DARK:      GLog.w(Messages.get(this, "dark"));     break;
-				case LARGE:     GLog.w(Messages.get(this, "large"));    break;
-				case TRAPS:     GLog.w(Messages.get(this, "traps"));    break;
-				case SECRETS:   GLog.w(Messages.get(this, "secrets"));  break;
+				case CHASM:
+					GLog.w(Dungeon.level.feeling.desc());
+					break;
+				case WATER:
+					GLog.w(Dungeon.level.feeling.desc());
+					break;
+				case GRASS:
+					GLog.w(Dungeon.level.feeling.desc());
+					break;
+				case DARK:
+					GLog.w(Dungeon.level.feeling.desc());
+					break;
+				case LARGE:
+					GLog.w(Dungeon.level.feeling.desc());
+					break;
+				case TRAPS:
+					GLog.w(Dungeon.level.feeling.desc());
+					break;
+				case SECRETS:
+					GLog.w(Dungeon.level.feeling.desc());
+					break;
 			}
 
             if (Dungeon.level instanceof SeaLevel_part2 && Dungeon.depth >= 36 && Dungeon.depth <= 38

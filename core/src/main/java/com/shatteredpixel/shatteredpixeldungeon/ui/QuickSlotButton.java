@@ -217,6 +217,14 @@ public class QuickSlotButton extends Button implements WndBag.Listener {
     public void slotMargins( int left, int top, int right, int bottom){
         slot.setMargins(left, top, right, bottom);
     }
+
+	//idx is a QuickSlot index (0-7); only the button showing that slot's page can target
+	public static void useTargeting(int idx){
+		QuickSlotButton btn = instance[idx % instance.length];
+		if (btn != null && Dungeon.quickslot.change == (idx >= instance.length)){
+			btn.useTargeting();
+		}
+	}
 	
 	private void useTargeting() {
 
