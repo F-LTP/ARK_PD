@@ -63,7 +63,6 @@ public class WarJournalist extends MeleeWeapon {
                         Buff.affect(mob, Blindness.class, 3f);
                         Buff.affect(mob, PanoramaBuff.class, PanoramaBuff.DURATION);
                         Buff.append(Dungeon.hero, TalismanOfForesight.CharAwareness.class, PanoramaBuff.DURATION).charID = mob.id();
-                        Camouflage.dispelCamouflage(mob);
                       active = true;}
                     if (active) break;
                 }
