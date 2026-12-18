@@ -33,10 +33,10 @@ import com.watabou.utils.Random;
 public class Vampiric extends Weapon.Enchantment {
 
 	private static ItemSprite.Glowing RED = new ItemSprite.Glowing( 0x660022 );
-	
+
 	@Override
 	public int proc( Weapon weapon, Char attacker, Char defender, int damage ) {
-		
+
 		//chance to heal scales from 5%-30% based on missing HP
 		float missingPercent = (attacker.HT - attacker.HP) / (float)attacker.HT;
 		float healChance = 0.05f + .25f*missingPercent;
@@ -46,23 +46,25 @@ public class Vampiric extends Weapon.Enchantment {
 		if (Random.Float() < healChance
 				&& attacker.alignment != defender.alignment
 				&& (defender.alignment != Char.Alignment.NEUTRAL || defender instanceof Mimic)){
-			
+
 			//heals for 50% of damage dealt
+			//uncapped so a full-HP hero's overheal reaches Thorn Ring's backlash
 			int healAmt = Math.round(damage * 0.5f);
-			healAmt = Math.min( healAmt, attacker.HT - attacker.HP );
-			
+
 			if (healAmt > 0 && attacker.isAlive()) {
 
-				attacker.heal(healAmt);
-				attacker.sprite.emitter().start( Speck.factory( Speck.HEALING ), 0.4f, 1 );
-				attacker.sprite.showStatus( CharSprite.POSITIVE, Integer.toString( healAmt ) );
-				
+				int restored = attacker.heal(healAmt);
+				if (restored > 0) {
+					attacker.sprite.emitter().start( Speck.factory( Speck.HEALING ), 0.4f, 1 );
+					attacker.sprite.showStatus( CharSprite.POSITIVE, Integer.toString( restored ) );
+				}
+
 			}
 		}
 
 		return damage;
 	}
-	
+
 	@Override
 	public Glowing glowing() {
 		return RED;
