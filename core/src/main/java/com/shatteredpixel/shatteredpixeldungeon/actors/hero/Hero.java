@@ -52,6 +52,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Foresight;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Fury;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Haste;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Heat;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HeroDisguise;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hex;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HoldFast;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger;
@@ -72,6 +73,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ShieldSlamCounter;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SnipersMark;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SpikesBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.StomeCharge;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TimeStasis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Twilight;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.WildMark;
@@ -533,6 +535,9 @@ public class Hero extends Char {
 
     @Override
     public String name() {
+        if (buff(HeroDisguise.class) != null && buff(HeroDisguise.class).disguiseName() != null) {
+            return buff(HeroDisguise.class).disguiseName();
+        }
         return className();
     }
 
@@ -1772,7 +1777,7 @@ public class Hero extends Char {
 
     @Override
     public void damage(int dmg, Object src) {
-        if (buff(TimekeepersHourglass.timeStasis.class) != null)
+        if (buff(TimekeepersHourglass.timeStasis.class) != null || buff(TimeStasis.class) != null)
             return;
 
         if (!(src instanceof Hunger || src instanceof Viscosity.DeferedDamage) && damageInterrupt) {
@@ -2256,7 +2261,7 @@ public class Hero extends Char {
     @Override
     public boolean add(Buff buff) {
 
-        if (buff(TimekeepersHourglass.timeStasis.class) != null)
+        if (buff(TimekeepersHourglass.timeStasis.class) != null || buff(TimeStasis.class) != null)
             return false;
 
         boolean added = super.add(buff);

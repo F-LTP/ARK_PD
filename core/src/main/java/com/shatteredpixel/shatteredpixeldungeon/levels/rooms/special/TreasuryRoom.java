@@ -28,6 +28,8 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.SuperAdvanceguard;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.OriginiumIngot;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.Trinket;
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.TrinketCatalyst;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
@@ -54,7 +56,7 @@ public class TreasuryRoom extends SpecialRoom {
 			do {
 				pos = level.pointToCell(random());
 			} while (level.map[pos] != Terrain.EMPTY || level.heaps.get( pos ) != null || level.findMob(pos) != null);
-			if (heapType == Heap.Type.CHEST && Dungeon.depth > 1 && Random.Int( 5 ) == 0){
+			if (heapType == Heap.Type.CHEST && Dungeon.depth > 1 && Trinket.scaledOneIn(5, OriginiumIngot.mimicChanceMultiplier())){
 				level.mobs.add(Mimic.spawnAt(pos, item));
 			} else {
 				level.drop( item, pos ).type = heapType;

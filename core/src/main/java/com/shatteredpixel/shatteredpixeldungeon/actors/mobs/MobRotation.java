@@ -22,6 +22,8 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.Trinket;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.UrsusScimitar;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
@@ -397,9 +399,10 @@ public class MobRotation {
 	
 	//switches out regular mobs for their alt versions when appropriate
 	private static void swapMobAlts(ArrayList<Class<?extends Mob>> rotation){
+		float rareMult = UrsusScimitar.rareChanceMultiplier();
 		for (int i = 0; i < rotation.size(); i++){
 			Class<? extends Mob> cl = rotation.get(i);
-			if (Random.Int( 33 ) == 0) {
+			if (Trinket.scaledOneIn(33, rareMult)) {
 				if (cl == Slug.class) {
 					cl = Albino.class;
 				} else if (cl == Slime.class) {
@@ -443,7 +446,7 @@ public class MobRotation {
 				}
 				rotation.set(i, cl);
 			}
-			else if (Random.Int( 1000 ) == 0) {
+			else if (Trinket.scaledOneIn(1000, rareMult)) {
 				cl = Crownslayer_shadow.class;
 				rotation.set(i, cl);
 			}
